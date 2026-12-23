@@ -7,7 +7,11 @@
 
   <style name="MwmWidget.FrameLayout"/>
 
-  <style name="MwmWidget.MapButton" parent="Theme.Material3.Dark">
+  <style name="MwmWidget.MapButton" parent="Widget.Material3.FloatingActionButton.Surface">
+    <item name="shapeAppearance">@style/ShapeAppearance.App.MediumComponent</item>
+    <item name="shapeAppearanceOverlay">@null</item>
+    <item name="rippleColor">@color/yolo_primary_soft</item>
+    <item name="ensureMinTouchTargetSize">false</item>
     <item name="android:layout_width">wrap_content</item>
     <item name="android:layout_height">wrap_content</item>
     <item name="android:backgroundTint">?menuBackground</item>
@@ -20,12 +24,19 @@
     <item name="borderWidth">0dp</item>
   </style>
 
+  <!-- An icon of the bottom bar: the bar itself is the background -->
+  <style name="MwmWidget.MapButton.Bar">
+    <item name="android:backgroundTint">@android:color/transparent</item>
+    <item name="fabCustomSize">36dp</item>
+    <item name="maxImageSize">28dp</item>
+  </style>
+
   <style name="MwmWidget.MapButton.Zoom">
-    <item name="maxImageSize">34dp</item>
+    <item name="maxImageSize">32dp</item>
   </style>
 
   <style name="MwmWidget.MapButton.Search">
-    <item name="fabCustomSize">38dp</item>
+    <item name="fabCustomSize">48dp</item>
   </style>
 
   <style name="MwmWidget.MapButton.Bottom">
@@ -36,13 +47,13 @@
   <style name="MwmWidget.MapButton.Square.bottom">
     <item name="android:backgroundTint">@color/routing_bottom_button_tint</item>
     <item name="cornerFamily">rounded</item>
-    <item name="cornerSize">10dp</item>
+    <item name="cornerSize">?attr/yoloRadiusMedium</item>
   </style>
 
   <style name="MwmWidget.MapButton.Square">
     <item name="android:backgroundTint">?menuBackground</item>
     <item name="cornerFamily">rounded</item>
-    <item name="cornerSize">@dimen/corner_radius_medium</item>
+    <item name="cornerSize">?attr/yoloRadiusMedium</item>
   </style>
 
   <style name="MwmWidget.Button">
@@ -51,8 +62,7 @@
     <item name="android:background">?buttonBackground</item>
     <item name="android:stateListAnimator">@null</item>
     <item name="android:fontFamily">@string/robotoMedium</item>
-    <item name="android:textAllCaps">true</item>
-    <item name="android:letterSpacing">0.04</item>
+    <item name="android:textAllCaps">false</item>
   </style>
 
   <style name="MwmWidget.Button.Accent">
@@ -68,7 +78,7 @@
     <item name="android:background">?clickableBackground</item>
     <item name="android:textSize">@dimen/text_size_button</item>
     <item name="android:textColor">?buttonDialogTextColor</item>
-    <item name="android:textAllCaps">true</item>
+    <item name="android:textAllCaps">false</item>
     <item name="android:fontFamily">@string/robotoMedium</item>
     <item name="android:lines">2</item>
     <item name="android:gravity">center_vertical|end</item>
@@ -104,7 +114,7 @@
     <item name="android:textSize">@dimen/text_size_body_3</item>
     <item name="android:paddingStart">@dimen/margin_base</item>
     <item name="android:paddingEnd">@dimen/margin_base</item>
-    <item name="textAllCaps">true</item>
+    <item name="textAllCaps">false</item>
     <item name="android:gravity">center</item>
   </style>
 
@@ -116,17 +126,17 @@
         <item name="android:textSize">@dimen/text_size_body_3</item>
         <item name="android:paddingStart">@dimen/margin_base</item>
         <item name="android:paddingEnd">@dimen/margin_base</item>
-        <item name="textAllCaps">true</item>
+        <item name="textAllCaps">false</item>
         <item name="android:gravity">center</item>
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">30dp</item>
+        <item name="cornerSize">?attr/yoloRadiusPill</item>
     </style>
 
   <style name="MwmWidget.Floating">
     <item name="android:elevation">@dimen/appbar_elevation</item>
   </style>
     
-  <style name="MwmWidget.Slider" parent="Widget.MaterialComponents.Slider">
+  <style name="MwmWidget.Slider" parent="Widget.Material3.Slider">
     <item name="labelBehavior">gone</item>
     <item name="tickVisible">false</item>
     <item name="thumbColor">@color/slider_active_color</item>
@@ -140,23 +150,23 @@
   </style>
 
     <style name="ShapeAppearance.App.SmallComponent" parent="ShapeAppearance.Material3.SmallComponent">
-    <item name="cornerSize">@dimen/corner_radius_small</item>
+    <item name="cornerSize">?attr/yoloRadiusSmall</item>
   </style>
 
     <style name="ShapeAppearance.App.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
-    <item name="cornerSize">@dimen/corner_radius_medium</item>
+    <item name="cornerSize">?attr/yoloRadiusMedium</item>
   </style>
 
   <style name="ShapeAppearance.App.LargeComponent" parent="ShapeAppearance.Material3.LargeComponent">
-    <item name="cornerSize">@dimen/corner_radius_large</item>
+    <item name="cornerSize">?attr/yoloRadiusLarge</item>
   </style>
 
   <style name="ShapeAppearance.App.BottomSheet" parent="ShapeAppearance.Material3.LargeComponent">
-    <item name="cornerSize">@dimen/bottom_sheet_corner_radius</item>
+    <item name="cornerSize">?attr/yoloRadiusSheet</item>
   </style>
 
   <style name="ShapeAppearance.App.Dialog" parent="ShapeAppearance.Material3.MediumComponent">
-    <item name="cornerSize">@dimen/dialog_corner_radius</item>
+    <item name="cornerSize">?attr/yoloRadiusSheet</item>
   </style>
 
   <style name="MwmWidget.AlertDialog" parent="AlertDialog.AppCompat">
@@ -164,12 +174,17 @@
     <item name="backgroundTint">?cardBackground</item>
   </style>
 
-  <style name="MwmWidget.ToolbarStyle" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar">
-    <item name="android:background">?colorPrimary</item>
-    <item name="android:displayOptions">homeAsUp|showTitle</item>
-    <item name="contentInsetStart">0dp</item>
-    <item name="android:titleTextAppearance">@style/MwmTextAppearance.Toolbar.Title</item>
+  <style name="YoloToolbar" parent="Widget.Material3.Toolbar">
     <item name="titleTextAppearance">@style/MwmTextAppearance.Toolbar.Title</item>
+    <item name="android:minHeight">@dimen/yolo_bar_height</item>
+    <item name="contentInsetStart">20dp</item>
+    <item name="contentInsetStartWithNavigation">76dp</item>
+  </style>
+
+  <!-- Toolbars continue the page below them: same surface, large title, round button -->
+  <style name="MwmWidget.ToolbarStyle" parent="YoloToolbar">
+    <item name="android:background">?windowBackgroundForced</item>
+    <item name="android:elevation">0dp</item>
   </style>
 
   <style name="AppTheme.Widget.ActionButton" parent="@style/Widget.AppCompat.ActionButton">
@@ -185,45 +200,31 @@
     <item name="android:elevation">0dp</item>
   </style>
 
-  <style name="MwmWidget.ToolbarTheme" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar">
+  <style name="MwmWidget.ToolbarTheme" parent="">
     <item name="android:gravity">center_vertical</item>
-    <item name="colorAccent">@android:color/white</item>
-    <item name="iconTint">@color/white_primary</item>
+    <item name="colorControlNormal">@color/yolo_on_surface</item>
+    <item name="iconTint">@color/yolo_on_surface</item>
+    <item name="actionMenuTextColor">@color/yolo_primary</item>
     <item name="actionButtonStyle">@style/AppTheme.Widget.ActionButton</item>
     <item name="actionMenuTextAppearance">@style/MwmTextAppearance.Body1</item>
   </style>
 
-  <style name="MwmWidget.ToolbarTheme.Light" parent="MwmWidget.ToolbarTheme">
-    <item name="android:gravity">center_vertical</item>
-    <item name="colorAccent">@color/bg_window</item>
-  </style>
+  <style name="MwmWidget.ToolbarTheme.Light" />
 
-  <style name="MwmWidget.ToolbarTheme.Transparent" parent="ThemeOverlay.MaterialComponents.Dark.ActionBar">
-    <item name="android:gravity">center_vertical</item>
-    <item name="colorAccent">@android:color/white</item>
+  <style name="MwmWidget.ToolbarTheme.Transparent">
     <item name="android:windowActionBarOverlay">true</item>
     <item name="windowActionBarOverlay">true</item>
   </style>
 
-  <style
-    name="MwmWidget.ToolbarTheme.DownButton"
-    parent="ThemeOverlay.MaterialComponents.Dark.ActionBar">
-    <item name="android:gravity">center_vertical</item>
-    <item name="colorAccent">@android:color/white</item>
-    <item name="android:homeAsUpIndicator">@drawable/ic_down</item>
-  </style>
+  <style name="MwmWidget.ToolbarTheme.DownButton" />
 
-  <!-- Cannot inherit MwmWidget.ToolbarStyle: that family is a Dark.ActionBar overlay, where
-       ?android:textColorPrimary resolves to white and the light theme breaks. -->
-  <style name="MwmWidget.Toolbar.Card" parent="">
-    <item name="android:background">?cardBackground</item>
+  <style name="MwmWidget.Toolbar.Card" parent="YoloToolbar">
+    <item name="android:background">?windowBackgroundForced</item>
     <item name="android:elevation">0dp</item>
-    <item name="contentInsetStart">0dp</item>
-    <item name="titleTextAppearance">@style/MwmTextAppearance.Toolbar.Title</item>
     <item name="titleTextColor">?android:textColorPrimary</item>
   </style>
 
-  <style name="ThemeOverlay.Mwm.Toolbar.Card" parent="ThemeOverlay.MaterialComponents">
+  <style name="ThemeOverlay.Mwm.Toolbar.Card" parent="ThemeOverlay.Material3">
     <item name="android:gravity">center_vertical</item>
     <item name="colorControlNormal">?android:textColorPrimary</item>
     <item name="iconTint">?android:textColorPrimary</item>
@@ -239,10 +240,10 @@
   <!-- Modern filled TextInputLayout with pill-rounded corners inspired by the search bar. -->
   <style name="MwmWidget.TextInput.Filled" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
     <item name="boxBackgroundColor">?panel</item>
-    <item name="boxCornerRadiusTopStart">@dimen/corner_radius_pill</item>
-    <item name="boxCornerRadiusTopEnd">@dimen/corner_radius_pill</item>
-    <item name="boxCornerRadiusBottomStart">@dimen/corner_radius_pill</item>
-    <item name="boxCornerRadiusBottomEnd">@dimen/corner_radius_pill</item>
+    <item name="boxCornerRadiusTopStart">?attr/yoloRadiusPill</item>
+    <item name="boxCornerRadiusTopEnd">?attr/yoloRadiusPill</item>
+    <item name="boxCornerRadiusBottomStart">?attr/yoloRadiusPill</item>
+    <item name="boxCornerRadiusBottomEnd">?attr/yoloRadiusPill</item>
     <item name="hintTextColor">?android:textColorSecondary</item>
     <item name="boxStrokeWidth">0dp</item>
     <item name="boxStrokeWidthFocused">0dp</item>
@@ -256,7 +257,7 @@
     <item name="android:theme">@style/ThemeOverlay.Mwm.EditText</item>
   </style>
 
-  <style name="ThemeOverlay.Mwm.EditText" parent="ThemeOverlay.MaterialComponents">
+  <style name="ThemeOverlay.Mwm.EditText" parent="ThemeOverlay.Material3">
     <item name="colorControlActivated">@color/cursor_edit_field</item>
   </style>
 
@@ -318,7 +319,7 @@
 
   <style name="MwmWidget.TextView.Direction">
     <item name="android:maxLines">3</item>
-    <item name="android:textColor">@android:color/white</item>
+    <item name="android:textColor">?android:textColorPrimary</item>
     <item name="android:textSize">@dimen/text_size_headline</item>
   </style>
 
@@ -358,9 +359,7 @@
     <item name="android:textAppearance">@style/MwmTextAppearance.NavNextTurn.Exit</item>
   </style>
 
-  <style name="MwmWidget.FrameLayout.Elevation">
-    <item name="android:foreground">@drawable/shadow_top</item>
-  </style>
+  <style name="MwmWidget.FrameLayout.Elevation" />
 
   <style name="MwmWidget.FrameLayout.BookmarkCategories">
     <item name="android:background">?windowBackgroundForced</item>
@@ -382,7 +381,7 @@
   <style name="MwmWidget.Tab">
     <item name="android:layout_width">wrap_content</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:textAllCaps">true</item>
+    <item name="android:textAllCaps">false</item>
     <item name="android:textAppearance">@style/MwmTextAppearance.Body3</item>
     <item name="android:gravity">center</item>
   </style>
@@ -393,19 +392,12 @@
     <item name="tabMode">fixed</item>
     <item name="tabGravity">fill</item>
     <item name="tabBackground">@android:color/transparent</item>
-    <item name="tabIndicatorColor">?android:textColorPrimary</item>
+    <item name="tabIndicatorColor">?colorPrimary</item>
+    <item name="tabIndicatorHeight">4dp</item>
+    <item name="tabIndicatorFullWidth">false</item>
+    <item name="tabIndicator">@drawable/bg_yolo_tab_indicator</item>
     <item name="tabRippleColor">@android:color/transparent</item>
-    <item name="tabSelectedTextColor">?android:textColorPrimary</item>
-  </style>
-
-  <style name="MwmWidget.MaterialCalendar.Theme.FullScreen.Dark"
-    parent="ThemeOverlay.MaterialComponents.MaterialCalendar.Fullscreen">
-    <item name="colorSurface">@color/material_calendar_surface_dark</item>
-  </style>
-
-  <style name="MwmWidget.MaterialCalendar.Theme.Dark"
-    parent="ThemeOverlay.MaterialComponents.MaterialCalendar">
-    <item name="colorSurface">@color/material_calendar_surface_dark</item>
+    <item name="tabSelectedTextColor">?colorPrimary</item>
   </style>
 
   <style name="TextAppearance" parent="MwmTextAppearance.Body3"/>
@@ -453,20 +445,88 @@
     <item name="shapeAppearance">@style/ShapeAppearance.App.BottomSheet</item>
   </style>
 
-  <style name="FAB" parent="Widget.MaterialComponents.ExtendedFloatingActionButton">
-    <item name="android:minHeight">30dp</item>
-    <item name="android:minWidth">30dp</item>
-    <item name="android:paddingTop">7dp</item>
-    <item name="android:paddingBottom">7dp</item>
-    <item name="android:paddingStart">12dp</item>
-    <item name="android:paddingEnd">12dp</item>
-    <item name="iconPadding">4dp</item>
-    <item name="iconSize">20dp</item>
+  <style name="FAB" parent="Widget.Material3.ExtendedFloatingActionButton.Primary">
+    <item name="android:minHeight">56dp</item>
+    <item name="android:minWidth">56dp</item>
+    <item name="android:paddingStart">18dp</item>
+    <item name="android:paddingEnd">20dp</item>
+    <item name="iconPadding">8dp</item>
+    <item name="iconSize">24dp</item>
     <item name="iconTint">?accentButtonTextColor</item>
     <item name="android:textColor">?accentButtonTextColor</item>
     <item name="backgroundTint">?colorAccent</item>
-    <item name="android:textSize">14sp</item>
+    <item name="android:textSize">16sp</item>
     <item name="textAllCaps">false</item>
     <item name="android:textAllCaps">false</item>
+  </style>
+
+  <!-- Rounding levels, see YoloLook. The theme itself is the middle one. -->
+  <style name="ThemeOverlay.Yolo" parent="" />
+
+  <style name="ThemeOverlay.Yolo.Corners" />
+
+  <style name="ThemeOverlay.Yolo.Corners.Soft">
+    <item name="yoloRadiusSmall">8dp</item>
+    <item name="yoloRadiusMedium">12dp</item>
+    <item name="yoloRadiusLarge">14dp</item>
+    <item name="yoloRadiusPill">16dp</item>
+    <item name="yoloRadiusSheet">18dp</item>
+  </style>
+
+  <style name="ThemeOverlay.Yolo.Corners.Round">
+    <item name="yoloRadiusSmall">18dp</item>
+    <item name="yoloRadiusMedium">28dp</item>
+    <item name="yoloRadiusLarge">32dp</item>
+    <item name="yoloRadiusPill">36dp</item>
+    <item name="yoloRadiusSheet">40dp</item>
+  </style>
+
+  <style name="YoloPreferenceTheme" parent="PreferenceThemeOverlay">
+    <item name="preferenceStyle">@style/YoloPreference</item>
+    <item name="preferenceScreenStyle">@style/YoloPreference.Screen</item>
+    <item name="preferenceCategoryStyle">@style/YoloPreference.Category</item>
+    <item name="switchPreferenceCompatStyle">@style/YoloPreference.Switch</item>
+    <item name="dialogPreferenceStyle">@style/YoloPreference.Dialog</item>
+    <item name="editTextPreferenceStyle">@style/YoloPreference.EditText</item>
+    <item name="seekBarPreferenceStyle">@style/YoloPreference.SeekBar</item>
+  </style>
+
+  <style name="YoloPreference" parent="Preference.Material">
+    <item name="android:layout">@layout/yolo_preference</item>
+    <item name="singleLineTitle">false</item>
+    <item name="iconSpaceReserved">false</item>
+  </style>
+
+  <style name="YoloPreference.Screen" parent="Preference.PreferenceScreen.Material">
+    <item name="android:layout">@layout/yolo_preference</item>
+    <item name="iconSpaceReserved">false</item>
+  </style>
+
+  <style name="YoloPreference.Category" parent="Preference.Category.Material">
+    <item name="android:layout">@layout/yolo_preference_category</item>
+    <item name="iconSpaceReserved">false</item>
+  </style>
+
+  <style name="YoloPreference.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+    <item name="android:layout">@layout/yolo_preference</item>
+    <item name="android:widgetLayout">@layout/yolo_preference_switch</item>
+    <item name="singleLineTitle">false</item>
+    <item name="iconSpaceReserved">false</item>
+  </style>
+
+  <style name="YoloPreference.Dialog" parent="Preference.DialogPreference.Material">
+    <item name="android:layout">@layout/yolo_preference</item>
+    <item name="singleLineTitle">false</item>
+    <item name="iconSpaceReserved">false</item>
+  </style>
+
+  <style name="YoloPreference.EditText" parent="Preference.DialogPreference.EditTextPreference.Material">
+    <item name="android:layout">@layout/yolo_preference</item>
+    <item name="singleLineTitle">false</item>
+    <item name="iconSpaceReserved">false</item>
+  </style>
+
+  <style name="YoloPreference.SeekBar" parent="Preference.SeekBarPreference.Material">
+    <item name="iconSpaceReserved">false</item>
   </style>
 </resources>

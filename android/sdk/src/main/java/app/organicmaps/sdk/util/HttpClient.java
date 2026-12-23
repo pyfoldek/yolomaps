@@ -85,6 +85,14 @@ public final class HttpClient
   // Returns the Call object so C++ can cancel it via JNI.
   public static Call runAsync(@NonNull final Params p, final long nativeCtxPtr)
   {
+    if (NetworkGuard.isOffline())
+    {
+      Logger.d(TAG, "Blocked by the offline mode: " + Utils.makeUrlSafe(p.url));
+      p.httpResponseCode = kNoError;
+      nativeOnComplete(nativeCtxPtr, false);
+      return null;
+    }
+
     Request request;
     try
     {
@@ -142,6 +150,7 @@ public final class HttpClient
   private static OkHttpClient buildClient(@NonNull final Params p)
   {
     return BaseClient.INSTANCE.newBuilder()
+        .proxy(NetworkGuard.getProxy())
         .connectTimeout(p.timeoutMillisec, TimeUnit.MILLISECONDS)
         .readTimeout(p.timeoutMillisec, TimeUnit.MILLISECONDS)
         .writeTimeout(p.timeoutMillisec, TimeUnit.MILLISECONDS)

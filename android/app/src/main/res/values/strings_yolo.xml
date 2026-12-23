@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="yolo_look">Appearance</string>
+  <string name="yolo_look_summary">Colors, rounding, size, map buttons</string>
+  <string name="yolo_privacy_summary">Offline, Tor, app lock, traces</string>
+  <string name="yolo_colors">Colors</string>
+  <string name="yolo_palette">Palette</string>
+  <string name="yolo_hue">Hue</string>
+  <string name="yolo_amoled">Black background</string>
+  <string name="yolo_amoled_summary">For AMOLED screens, in the dark theme</string>
+  <string name="yolo_interface">Interface</string>
+  <string name="yolo_corners">Rounding</string>
+  <string name="yolo_scale">Interface size</string>
+  <string name="yolo_map_buttons">Map screen</string>
+  <string name="yolo_button_size">Button size</string>
+  <string name="yolo_button_opacity">Button opacity</string>
+  <string name="yolo_buttons_left">Buttons on the left</string>
+  <string name="yolo_buttons_left_summary">Zoom and location for the left hand</string>
+  <string name="yolo_speed_chip">Speed and altitude</string>
+  <string name="yolo_speed_chip_summary">Shown on the map without a route</string>
+  <string name="yolo_network">Network</string>
+  <string name="yolo_offline">Fully offline</string>
+  <string name="yolo_offline_summary">The app sends nothing to the network. Maps are not downloaded or updated</string>
+  <string name="yolo_proxy">Proxy</string>
+  <string name="yolo_proxy_address">SOCKS5 proxy address</string>
+  <string name="yolo_proxy_invalid">Write the address as host:port</string>
+  <string name="yolo_protection">Protection</string>
+  <string name="yolo_lock">App lock</string>
+  <string name="yolo_lock_summary">Ask for the screen lock or fingerprint. Does not lock during navigation</string>
+  <string name="yolo_lock_impossible">Set a screen lock on the phone first</string>
+  <string name="yolo_lock_reason">Unlock the maps</string>
+  <string name="yolo_locked">Maps are locked</string>
+  <string name="yolo_unlock">Unlock</string>
+  <string name="yolo_secure">Hide the screen</string>
+  <string name="yolo_secure_summary">Forbid screenshots and the preview in recent apps</string>
+  <string name="yolo_traces">Traces</string>
+  <string name="yolo_clear">Clear searches on exit</string>
+  <string name="yolo_clear_summary">Search history is deleted when the app is closed</string>
+  <string name="yolo_wipe_title">Delete traces</string>
+  <string name="yolo_wipe_summary">Searches, unfinished route, parking, cache</string>
+  <string name="yolo_wipe_question">Search history, the unfinished route, the parking spot and cached files will be deleted. Bookmarks, tracks and maps will stay.</string>
+  <string name="yolo_wipe_done">Done</string>
+  <string name="yolo_parking">Parking</string>
+  <string name="yolo_parking_title">My car</string>
+  <string name="yolo_parking_saved">Parking spot saved. Tap again to return to the car</string>
+  <string name="yolo_parking_no_location">Your location is not known yet</string>
+  <string name="yolo_parking_route">Route</string>
+  <string name="yolo_parking_show">Show</string>
+  <string name="yolo_hud">Windshield display</string>
+  <string name="yolo_hud_hint">Windshield display. Tap to mirror</string>
+  <string name="yolo_credit">Based on Organic Maps Project</string>
+  <string-array name="yolo_corners_names">
+    <item>Small</item>
+    <item>Medium</item>
+    <item>Large</item>
+  </string-array>
+  <string-array name="yolo_button_size_names">
+    <item>Small</item>
+    <item>Medium</item>
+    <item>Large</item>
+  </string-array>
+  <string-array name="yolo_proxy_names">
+    <item>No proxy</item>
+    <item>Tor (Orbot)</item>
+    <item>My SOCKS5</item>
+  </string-array>
+  <string-array name="yolo_palette_names">
+    <item>Custom color</item>
+    <item>Wallpaper</item>
+    <item>Violet</item>
+    <item>Blue</item>
+    <item>Sky</item>
+    <item>Teal</item>
+    <item>Green</item>
+    <item>Lime</item>
+    <item>Amber</item>
+    <item>Orange</item>
+    <item>Red</item>
+    <item>Pink</item>
+    <item>Gray</item>
+  </string-array>
+  <string-array name="yolo_corners_values" translatable="false">
+    <item>soft</item>
+    <item>normal</item>
+    <item>round</item>
+  </string-array>
+  <string-array name="yolo_button_size_values" translatable="false">
+    <item>small</item>
+    <item>normal</item>
+    <item>large</item>
+  </string-array>
+  <string-array name="yolo_proxy_values" translatable="false">
+    <item>off</item>
+    <item>tor</item>
+    <item>custom</item>
+  </string-array>
+  <string-array name="yolo_scale_values" translatable="false">
+    <item>85</item>
+    <item>92</item>
+    <item>100</item>
+    <item>110</item>
+    <item>120</item>
+  </string-array>
+  <string-array name="yolo_scale_names" translatable="false">
+    <item>85 %</item>
+    <item>92 %</item>
+    <item>100 %</item>
+    <item>110 %</item>
+    <item>120 %</item>
+  </string-array>
+  <string-array name="yolo_opacity_values" translatable="false">
+    <item>100</item>
+    <item>85</item>
+    <item>70</item>
+    <item>50</item>
+  </string-array>
+  <string-array name="yolo_opacity_names" translatable="false">
+    <item>100 %</item>
+    <item>85 %</item>
+    <item>70 %</item>
+    <item>50 %</item>
+  </string-array>
+  <string name="yolo_about">YoloMaps is a modified version of the app by Organic Maps Project. Maps are downloaded from its servers.\nhttps://organicmaps.app</string>
+</resources>

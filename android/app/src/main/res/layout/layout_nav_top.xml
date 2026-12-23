@@ -15,7 +15,7 @@
     android:elevation="@dimen/nav_elevation"
     app:layout_constraintTop_toTopOf="parent"
     android:clickable="true"
-    android:background="?cardBackground">
+    android:background="@drawable/bg_yolo_nav_street">
     <TextView
         android:id="@+id/street"
         style="@style/MwmWidget.TextView.NavStreet"
@@ -105,7 +105,7 @@
       app:lanesActiveLaneTintColor="?navLaneArrowActiveColor"
       app:lanesInactiveLaneTintColor="?navLaneArrowInactiveColor"
       app:lanesBackgroundColor="?navLanesBackgroundColor"
-      app:lanesCornerRadius="@dimen/margin_quarter"
+      app:lanesCornerRadius="@dimen/corner_radius_medium"
       app:lanesEditModeLanesCount="5"
       tools:visibility="gone" />
 

@@ -50,6 +50,7 @@ public abstract class WebContainerDelegate implements OnBackPressListener
 
     mWebView.getSettings().setJavaScriptEnabled(true);
     mWebView.getSettings().setDefaultTextEncodingName("utf-8");
+    mWebView.getSettings().setBlockNetworkLoads(!app.organicmaps.sdk.util.NetworkGuard.isDirect());
     mWebView.loadUrl(url);
   }
 

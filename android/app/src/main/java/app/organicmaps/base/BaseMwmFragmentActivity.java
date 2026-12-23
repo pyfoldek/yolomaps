@@ -1,6 +1,7 @@
 package app.organicmaps.base;
 
 import android.content.ComponentName;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.media.AudioManager;
@@ -20,6 +21,7 @@ import app.organicmaps.MwmApplication;
 import app.organicmaps.R;
 import app.organicmaps.SplashActivity;
 import app.organicmaps.sdk.util.log.Logger;
+import app.organicmaps.yolo.YoloLook;
 import java.util.Objects;
 
 public abstract class BaseMwmFragmentActivity extends AppCompatActivity
@@ -27,6 +29,23 @@ public abstract class BaseMwmFragmentActivity extends AppCompatActivity
   private static final String TAG = BaseMwmFragmentActivity.class.getSimpleName();
 
   private boolean mSafeCreated;
+  private String mLook;
+
+  @Override
+  protected void attachBaseContext(@NonNull Context newBase)
+  {
+    super.attachBaseContext(YoloLook.wrap(newBase));
+  }
+
+  @CallSuper
+  @Override
+  protected void onPostResume()
+  {
+    super.onPostResume();
+    // The look was changed in the settings while this screen was in the back stack.
+    if (mSafeCreated && !YoloLook.signature(this).equals(mLook))
+      getWindow().getDecorView().post(this::recreate);
+  }
 
   /**
    * Restores fragments when the SDK is ready for this screen. A redirect through {@link SplashActivity}
@@ -36,6 +55,8 @@ public abstract class BaseMwmFragmentActivity extends AppCompatActivity
   @Override
   protected final void onCreate(@Nullable Bundle savedInstanceState)
   {
+    mLook = YoloLook.signature(this);
+    YoloLook.applyTo(this);
     EdgeToEdge.enable(this, getStatusBarStyle());
     final MwmApplication app = MwmApplication.from(this);
     final boolean ready =
@@ -72,15 +93,14 @@ public abstract class BaseMwmFragmentActivity extends AppCompatActivity
   protected void prepareIntentForCoreRestart(@NonNull Intent intent, @Nullable Bundle savedInstanceState) {}
 
   /**
-   * Status-bar style passed to {@link EdgeToEdge#enable}. The default uses light (white)
-   * icons, which contrast with the dark {@code ?colorPrimary} toolbar that most activities show
-   * behind the transparent status bar. Override in activities whose status bar overlays a
+   * Status-bar style passed to {@link EdgeToEdge#enable}. The default follows
+   * the theme, because toolbars have the color of the page. Override in activities whose status bar overlays a
    * different background (e.g. the map surface).
    */
   @NonNull
   protected SystemBarStyle getStatusBarStyle()
   {
-    return SystemBarStyle.dark(Color.TRANSPARENT);
+    return SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT);
   }
 
   /**

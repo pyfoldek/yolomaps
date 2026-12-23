@@ -342,7 +342,9 @@ public class SettingsPrefsFragment extends BaseXmlSettingsFragment implements La
 
   private void initBookmarksBackupPrefsCallbacks()
   {
-    final Preference pref = getPreference(getString(R.string.pref_bookmarks_backup));
+    final Preference pref = findPreference(getString(R.string.pref_bookmarks_backup));
+    if (pref == null)
+      return;
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
     {
       pref.setVisible(false);

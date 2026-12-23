@@ -48,6 +48,18 @@
         android:textColor="?android:textColorPrimary" />
 
     <TextView
+        android:id="@+id/yolo_about"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/margin_base"
+        android:background="@drawable/bg_yolo_menu_tile"
+        android:gravity="center"
+        android:padding="@dimen/margin_base"
+        android:text="@string/yolo_about"
+        android:textAppearance="@style/MwmTextAppearance.Body2"
+        android:textColor="?android:textColorPrimary" />
+
+    <TextView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="@dimen/margin_half"

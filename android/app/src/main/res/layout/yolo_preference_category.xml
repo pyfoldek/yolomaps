@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@android:id/title"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:fontFamily="@string/robotoMedium"
+  android:paddingStart="28dp"
+  android:paddingTop="@dimen/margin_base_plus_quarter"
+  android:paddingEnd="28dp"
+  android:paddingBottom="@dimen/margin_quarter"
+  android:textAlignment="viewStart"
+  android:textColor="?colorPrimary"
+  android:textSize="@dimen/text_size_body_3" />

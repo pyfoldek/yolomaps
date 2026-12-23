@@ -1,44 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<FrameLayout
   xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   android:id="@+id/map_buttons_bottom"
   android:layout_width="match_parent"
-  android:layout_height="wrap_content">
-  <androidx.constraintlayout.widget.ConstraintLayout
-    style="@style/MwmWidget.MapButton.Bottom"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_centerInParent="true"
+  android:layout_height="wrap_content"
+  android:clipChildren="false"
+  android:clipToPadding="false"
+  android:padding="@dimen/yolo_card_margin">
+
+  <LinearLayout
+    android:id="@+id/yolo_bar"
+    android:layout_width="@dimen/yolo_bar_width"
+    android:layout_height="@dimen/yolo_bar_height"
+    android:layout_gravity="center_horizontal|bottom"
+    android:background="@drawable/bg_yolo_bar"
+    android:baselineAligned="false"
     android:clipChildren="false"
-    android:clipToPadding="false">
-    <include
-      layout="@layout/map_buttons_help"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginStart="@dimen/margin_half"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintStart_toStartOf="parent" />
-    <include
-      layout="@layout/map_buttons_search_square"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@+id/btn_bookmarks"
-      app:layout_constraintStart_toEndOf="@+id/help_button" />
-    <include
-      layout="@layout/map_buttons_bookmarks_square"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toStartOf="@+id/menu_button"
-      app:layout_constraintStart_toEndOf="@+id/btn_search" />
-    <include
-      layout="@layout/map_buttons_menu"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
-      android:layout_marginEnd="@dimen/margin_half"
-      app:layout_constraintBottom_toBottomOf="parent"
-      app:layout_constraintEnd_toEndOf="parent" />
-  </androidx.constraintlayout.widget.ConstraintLayout>
-</RelativeLayout>
+    android:elevation="3dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/margin_half">
+    <LinearLayout
+      android:id="@+id/yolo_bar_search"
+      android:layout_width="0dp"
+      android:layout_height="match_parent"
+      android:layout_weight="1"
+      android:background="?selectableItemBackgroundBorderless"
+      android:clipChildren="false"
+      android:gravity="center"
+      android:orientation="vertical">
+
+      <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btn_search"
+        style="@style/MwmWidget.MapButton.Bar"
+        android:contentDescription="@string/search"
+        app:srcCompat="@drawable/ic_search" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@string/robotoMedium"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:text="@string/search"
+        android:textColor="?android:textColorSecondary"
+        android:textSize="@dimen/text_size_body_4" />
+    </LinearLayout>
+    <LinearLayout
+      android:id="@+id/yolo_bar_bookmarks"
+      android:layout_width="0dp"
+      android:layout_height="match_parent"
+      android:layout_weight="1"
+      android:background="?selectableItemBackgroundBorderless"
+      android:clipChildren="false"
+      android:gravity="center"
+      android:orientation="vertical">
+
+      <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btn_bookmarks"
+        style="@style/MwmWidget.MapButton.Bar"
+        android:contentDescription="@string/bookmarks"
+        app:srcCompat="@drawable/ic_bookmarks_and_tracks" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@string/robotoMedium"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:text="@string/bookmarks"
+        android:textColor="?android:textColorSecondary"
+        android:textSize="@dimen/text_size_body_4" />
+    </LinearLayout>
+    <LinearLayout
+      android:id="@+id/yolo_bar_parking"
+      android:layout_width="0dp"
+      android:layout_height="match_parent"
+      android:layout_weight="1"
+      android:background="?selectableItemBackgroundBorderless"
+      android:clipChildren="false"
+      android:gravity="center"
+      android:orientation="vertical">
+
+      <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btn_parking"
+        style="@style/MwmWidget.MapButton.Bar"
+        android:contentDescription="@string/yolo_parking"
+        app:srcCompat="@drawable/ic_yolo_car" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@string/robotoMedium"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:text="@string/yolo_parking"
+        android:textColor="?android:textColorSecondary"
+        android:textSize="@dimen/text_size_body_4" />
+    </LinearLayout>
+    <LinearLayout
+      android:id="@+id/yolo_bar_menu"
+      android:layout_width="0dp"
+      android:layout_height="match_parent"
+      android:layout_weight="1"
+      android:background="?selectableItemBackgroundBorderless"
+      android:clipChildren="false"
+      android:gravity="center"
+      android:orientation="vertical">
+
+      <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/menu_button"
+        style="@style/MwmWidget.MapButton.Bar"
+        android:contentDescription="@string/menu"
+        app:srcCompat="@drawable/ic_menu_open" />
+
+      <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="@string/robotoMedium"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:text="@string/menu"
+        android:textColor="?android:textColorSecondary"
+        android:textSize="@dimen/text_size_body_4" />
+    </LinearLayout>
+  </LinearLayout>
+</FrameLayout>

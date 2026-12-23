@@ -172,7 +172,7 @@ public class PlacePageController
     mPlacePageBehavior.setSkipCollapsed(false);
     // Clip to outline so top corners stay rounded regardless of BottomSheetBehavior shape
     // animations. Extending the rect past the bottom hides the bottom corner rounding.
-    final int topRadius = res.getDimensionPixelSize(R.dimen.bottom_sheet_corner_radius);
+    final int topRadius = (int) app.organicmaps.yolo.CardRows.dimension(requireContext(), R.attr.yoloRadiusSheet);
     mPlacePage.setOutlineProvider(new ViewOutlineProvider() {
       @Override
       public void getOutline(@NonNull View v, @NonNull Outline outline)

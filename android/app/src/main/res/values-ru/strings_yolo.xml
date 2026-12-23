@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="yolo_look">Внешний вид</string>
+  <string name="yolo_look_summary">Цвета, скругления, размер, кнопки карты</string>
+  <string name="yolo_privacy_summary">Офлайн, Tor, блокировка, следы</string>
+  <string name="yolo_colors">Цвета</string>
+  <string name="yolo_palette">Палитра</string>
+  <string name="yolo_hue">Оттенок</string>
+  <string name="yolo_amoled">Чёрный фон</string>
+  <string name="yolo_amoled_summary">Для AMOLED-экранов, в тёмной теме</string>
+  <string name="yolo_interface">Интерфейс</string>
+  <string name="yolo_corners">Скругления</string>
+  <string name="yolo_scale">Размер интерфейса</string>
+  <string name="yolo_map_buttons">Экран карты</string>
+  <string name="yolo_button_size">Размер кнопок</string>
+  <string name="yolo_button_opacity">Непрозрачность кнопок</string>
+  <string name="yolo_buttons_left">Кнопки слева</string>
+  <string name="yolo_buttons_left_summary">Масштаб и позиция под левую руку</string>
+  <string name="yolo_speed_chip">Скорость и высота</string>
+  <string name="yolo_speed_chip_summary">Показывать на карте и без маршрута</string>
+  <string name="yolo_network">Сеть</string>
+  <string name="yolo_offline">Полный офлайн</string>
+  <string name="yolo_offline_summary">Приложение ничего не отправляет в сеть. Карты не скачиваются и не обновляются</string>
+  <string name="yolo_proxy">Прокси</string>
+  <string name="yolo_proxy_address">Адрес прокси SOCKS5</string>
+  <string name="yolo_proxy_invalid">Напишите адрес как хост:порт</string>
+  <string name="yolo_protection">Защита</string>
+  <string name="yolo_lock">Блокировка входа</string>
+  <string name="yolo_lock_summary">Спрашивать код экрана или отпечаток. Во время поездки не блокируется</string>
+  <string name="yolo_lock_impossible">Сначала включите блокировку экрана на телефоне</string>
+  <string name="yolo_lock_reason">Разблокируйте карты</string>
+  <string name="yolo_locked">Карты заблокированы</string>
+  <string name="yolo_unlock">Разблокировать</string>
+  <string name="yolo_secure">Скрыть экран</string>
+  <string name="yolo_secure_summary">Запретить скриншоты и превью в списке приложений</string>
+  <string name="yolo_traces">Следы</string>
+  <string name="yolo_clear">Стирать поиск при выходе</string>
+  <string name="yolo_clear_summary">История поиска удаляется, когда приложение свёрнуто</string>
+  <string name="yolo_wipe_title">Стереть следы</string>
+  <string name="yolo_wipe_summary">Поиск, незавершённый маршрут, парковка, кеш</string>
+  <string name="yolo_wipe_question">Будут удалены история поиска, незавершённый маршрут, место парковки и кеш. Метки, треки и карты останутся.</string>
+  <string name="yolo_wipe_done">Готово</string>
+  <string name="yolo_parking">Парковка</string>
+  <string name="yolo_parking_title">Моя машина</string>
+  <string name="yolo_parking_saved">Место запомнено. Нажмите ещё раз, чтобы вернуться к машине</string>
+  <string name="yolo_parking_no_location">Местоположение пока не определено</string>
+  <string name="yolo_parking_route">Маршрут</string>
+  <string name="yolo_parking_show">Показать</string>
+  <string name="yolo_hud">Проекция на стекло</string>
+  <string name="yolo_hud_hint">Проекция на стекло. Нажмите, чтобы отразить</string>
+  <string name="yolo_credit">Основано на Organic Maps Project</string>
+  <string-array name="yolo_corners_names">
+    <item>Небольшие</item>
+    <item>Средние</item>
+    <item>Большие</item>
+  </string-array>
+  <string-array name="yolo_button_size_names">
+    <item>Маленькие</item>
+    <item>Средние</item>
+    <item>Большие</item>
+  </string-array>
+  <string-array name="yolo_proxy_names">
+    <item>Без прокси</item>
+    <item>Tor (Orbot)</item>
+    <item>Свой SOCKS5</item>
+  </string-array>
+  <string-array name="yolo_palette_names">
+    <item>Свой цвет</item>
+    <item>Цвета обоев</item>
+    <item>Фиолетовая</item>
+    <item>Синяя</item>
+    <item>Голубая</item>
+    <item>Бирюзовая</item>
+    <item>Зелёная</item>
+    <item>Лаймовая</item>
+    <item>Янтарная</item>
+    <item>Оранжевая</item>
+    <item>Красная</item>
+    <item>Розовая</item>
+    <item>Серая</item>
+  </string-array>
+  <string name="yolo_about">YoloMaps — изменённая версия приложения Organic Maps Project. Карты скачиваются с его серверов.\nhttps://organicmaps.app</string>
+</resources>

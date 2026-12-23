@@ -6,8 +6,8 @@
     <shape>
       <solid android:color="?panel" />
       <corners
-        android:bottomLeftRadius="@dimen/bookmark_card_corner_radius"
-        android:bottomRightRadius="@dimen/bookmark_card_corner_radius"
+        android:bottomLeftRadius="?attr/yoloRadiusPill"
+        android:bottomRightRadius="?attr/yoloRadiusPill"
         android:topLeftRadius="0dp"
         android:topRightRadius="0dp" />
     </shape>
@@ -16,8 +16,8 @@
     <shape>
       <solid android:color="@android:color/white" />
       <corners
-        android:bottomLeftRadius="@dimen/bookmark_card_corner_radius"
-        android:bottomRightRadius="@dimen/bookmark_card_corner_radius"
+        android:bottomLeftRadius="?attr/yoloRadiusPill"
+        android:bottomRightRadius="?attr/yoloRadiusPill"
         android:topLeftRadius="0dp"
         android:topRightRadius="0dp" />
     </shape>

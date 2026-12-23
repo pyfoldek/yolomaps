@@ -101,7 +101,7 @@
   <style name="MwmTextAppearance.Button">
     <item name="android:textSize">@dimen/text_size_button</item>
     <item name="android:textColor">?colorAccent</item>
-    <item name="android:textAllCaps">true</item>
+    <item name="android:textAllCaps">false</item>
   </style>
 
   <style name="MwmTextAppearance.Button.Red">
@@ -110,11 +110,11 @@
 
   <style name="MwmTextAppearance.Toolbar">
     <item name="android:textSize">@dimen/text_size_toolbar</item>
-    <item name="android:textColor">@color/text_light</item>
+    <item name="android:textColor">@color/yolo_on_surface</item>
   </style>
 
   <style name="MwmTextAppearance.Toolbar.Search">
-    <item name="android:textColorHint">@color/text_light_hint</item>
+    <item name="android:textColorHint">@color/yolo_hint</item>
   </style>
 
   <style name="MwmTextAppearance.Toolbar.SearchSheet">
@@ -125,12 +125,13 @@
 
   <style name="MwmTextAppearance.Toolbar.Title" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Title">
     <item name="android:textSize">@dimen/text_size_toolbar</item>
-    <item name="android:textColor">@color/text_light</item>
-    <item name="android:textColorHint">@color/text_light_hint</item>
+    <item name="android:textColor">@color/yolo_on_surface</item>
+    <item name="android:fontFamily">@string/robotoMedium</item>
+    <item name="android:textColorHint">@color/yolo_hint</item>
   </style>
 
   <style name="MwmTextAppearance.Toolbar.Title.Light">
-    <item name="android:textColor">@color/bg_cards</item>
+    <item name="android:textColor">@color/yolo_on_surface</item>
   </style>
 
   <style name="MwmTextAppearance.NavMenu">
@@ -176,7 +177,7 @@
     <item name="android:textSize">@dimen/text_size_nav_next_turn</item>
     <item name="android:fontFamily">@string/robotoMedium</item>
     <item name="android:textStyle">bold</item>
-    <item name="android:textColor">?android:textColorPrimaryInverse</item>
+    <item name="android:textColor">@color/yolo_on_primary_container</item>
   </style>
 
   <style name="MwmTextAppearance.NavNextTurn.Exit">
@@ -190,7 +191,7 @@
   </style>
 
   <style name="MwmTextAppearance.Tab" parent="MwmTextAppearance.Body3">
-    <item name="android:textAllCaps">true</item>
+    <item name="android:textAllCaps">false</item>
     <item name="android:textColor">?android:textColorSecondary</item>
   </style>
 

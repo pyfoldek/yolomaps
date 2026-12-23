@@ -5,8 +5,8 @@
     <shape android:shape="rectangle">
       <solid android:color="@android:color/white" />
       <corners
-        android:bottomLeftRadius="@dimen/corner_radius_large"
-        android:bottomRightRadius="@dimen/corner_radius_large" />
+        android:bottomLeftRadius="?attr/yoloRadiusLarge"
+        android:bottomRightRadius="?attr/yoloRadiusLarge" />
     </shape>
   </item>
 </ripple>

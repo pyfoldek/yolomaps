@@ -11,6 +11,8 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceScreen;
 import app.organicmaps.R;
+import app.organicmaps.yolo.YoloLookFragment;
+import app.organicmaps.yolo.YoloPrivacyFragment;
 import app.organicmaps.base.BaseToolbarActivity;
 
 public class SettingsActivity
@@ -23,6 +25,18 @@ public class SettingsActivity
   {
     final Intent intent = new Intent(context, SettingsActivity.class).putExtra(EXTRA_OPEN_VOICE_INSTRUCTIONS, true);
     context.startActivity(intent);
+  }
+
+  private static final String EXTRA_FRAGMENT = "yolo_fragment";
+
+  public static void startForLook(@NonNull Context context)
+  {
+    context.startActivity(new Intent(context, SettingsActivity.class).putExtra(EXTRA_FRAGMENT, "look"));
+  }
+
+  public static void startForPrivacy(@NonNull Context context)
+  {
+    context.startActivity(new Intent(context, SettingsActivity.class).putExtra(EXTRA_FRAGMENT, "privacy"));
   }
 
   @Override
@@ -44,6 +58,14 @@ public class SettingsActivity
 
     if (savedInstanceState == null && getIntent().getBooleanExtra(EXTRA_OPEN_VOICE_INSTRUCTIONS, false))
       stackFragment(VoiceInstructionsSettingsFragment.class, getString(R.string.pref_tts_enable_title), null);
+
+    final String screen = getIntent().getStringExtra(EXTRA_FRAGMENT);
+    if (savedInstanceState != null || screen == null)
+      return;
+    if (screen.equals("look"))
+      stackFragment(YoloLookFragment.class, getString(R.string.yolo_look), null);
+    else
+      stackFragment(YoloPrivacyFragment.class, getString(R.string.privacy), null);
   }
 
   @Override

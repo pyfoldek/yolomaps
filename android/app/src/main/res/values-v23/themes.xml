@@ -5,6 +5,6 @@
   <style name="MwmTheme.DialogFragment.Fullscreen.Opaque" parent="MwmTheme.DialogFragment.Fullscreen">
     <item name="android:windowTranslucentStatus">false</item>
     <item name="android:windowSoftInputMode">adjustResize</item>
-    <item name="android:statusBarColor">?cardBackground</item>
+    <item name="android:statusBarColor">?windowBackgroundForced</item>
   </style>
 </resources>

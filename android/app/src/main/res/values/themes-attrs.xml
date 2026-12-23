@@ -56,6 +56,13 @@
     <attr name="textSearchField" format="color" />
     <attr name="textSearchFieldHint" format="color" />
   </declare-styleable>
+  <declare-styleable name="ThemeAttrs.Yolo">
+    <attr name="yoloRadiusSmall" format="dimension" />
+    <attr name="yoloRadiusMedium" format="dimension" />
+    <attr name="yoloRadiusLarge" format="dimension" />
+    <attr name="yoloRadiusPill" format="dimension" />
+    <attr name="yoloRadiusSheet" format="dimension" />
+  </declare-styleable>
   <declare-styleable name="ThemeAttrs.Downloader">
     <attr name="status_done" format="reference" />
     <attr name="status_downloadable" format="reference" />

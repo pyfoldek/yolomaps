@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+  <PreferenceCategory
+    android:key="colors"
+    android:title="@string/yolo_colors">
+    <app.organicmaps.yolo.PalettePreference
+      android:key="palette"
+      android:title="@string/yolo_palette" />
+    <SeekBarPreference
+      android:key="custom_hue"
+      android:title="@string/yolo_hue"
+      android:defaultValue="260"
+      android:max="359" />
+    <SwitchPreferenceCompat
+      android:key="amoled"
+      android:icon="@drawable/ic_yolo_moon"
+      android:title="@string/yolo_amoled"
+      android:summary="@string/yolo_amoled_summary"
+      android:defaultValue="false" />
+  </PreferenceCategory>
+  <PreferenceCategory android:title="@string/yolo_interface">
+    <ListPreference
+      android:key="corners"
+      android:icon="@drawable/ic_yolo_corners"
+      android:title="@string/yolo_corners"
+      android:defaultValue="normal"
+      android:entries="@array/yolo_corners_names"
+      android:entryValues="@array/yolo_corners_values"
+      app:useSimpleSummaryProvider="true" />
+    <ListPreference
+      android:key="scale"
+      android:icon="@drawable/ic_yolo_size"
+      android:title="@string/yolo_scale"
+      android:defaultValue="100"
+      android:entries="@array/yolo_scale_names"
+      android:entryValues="@array/yolo_scale_values"
+      app:useSimpleSummaryProvider="true" />
+  </PreferenceCategory>
+  <PreferenceCategory android:title="@string/yolo_map_buttons">
+    <ListPreference
+      android:key="button_size"
+      android:icon="@drawable/ic_plus"
+      android:title="@string/yolo_button_size"
+      android:defaultValue="normal"
+      android:entries="@array/yolo_button_size_names"
+      android:entryValues="@array/yolo_button_size_values"
+      app:useSimpleSummaryProvider="true" />
+    <ListPreference
+      android:key="button_opacity"
+      android:icon="@drawable/ic_yolo_opacity"
+      android:title="@string/yolo_button_opacity"
+      android:defaultValue="100"
+      android:entries="@array/yolo_opacity_names"
+      android:entryValues="@array/yolo_opacity_values"
+      app:useSimpleSummaryProvider="true" />
+    <SwitchPreferenceCompat
+      android:key="buttons_left"
+      android:icon="@drawable/ic_yolo_side"
+      android:title="@string/yolo_buttons_left"
+      android:summary="@string/yolo_buttons_left_summary"
+      android:defaultValue="false" />
+    <SwitchPreferenceCompat
+      android:key="speed_chip"
+      android:icon="@drawable/ic_yolo_speed"
+      android:title="@string/yolo_speed_chip"
+      android:summary="@string/yolo_speed_chip_summary"
+      android:defaultValue="true" />
+  </PreferenceCategory>
+</PreferenceScreen>

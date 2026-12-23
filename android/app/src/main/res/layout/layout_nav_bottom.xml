@@ -23,7 +23,7 @@
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
       android:id="@+id/navigation_progress"
-      style="@style/Widget.MaterialComponents.LinearProgressIndicator"
+      style="@style/Widget.Material3.LinearProgressIndicator"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       app:indicatorColor="?colorAccent"
@@ -59,6 +59,17 @@
       android:background="?selectableItemBackgroundBorderless"
       android:scaleType="center"
       app:srcCompat="@drawable/ic_settings"
+      app:tint="?iconTint" />
+
+    <ImageButton
+      android:id="@+id/hud_button"
+      android:layout_width="@dimen/nav_icon_size"
+      android:layout_height="@dimen/nav_icon_size"
+      android:layout_weight="0.2"
+      android:background="?selectableItemBackgroundBorderless"
+      android:contentDescription="@string/yolo_hud"
+      android:scaleType="center"
+      app:srcCompat="@drawable/ic_yolo_hud"
       app:tint="?iconTint" />
 
     <ImageButton

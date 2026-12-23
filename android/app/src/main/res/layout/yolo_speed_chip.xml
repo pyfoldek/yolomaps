@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/yolo_speed_chip"
+  android:layout_width="wrap_content"
+  android:layout_height="44dp"
+  android:layout_marginStart="@dimen/margin_half"
+  android:background="@drawable/bg_yolo_chip"
+  android:fontFamily="@string/robotoMedium"
+  android:gravity="center"
+  android:maxLines="1"
+  android:paddingHorizontal="@dimen/margin_base"
+  android:textColor="?android:textColorPrimary"
+  android:textSize="@dimen/text_size_body_1"
+  android:visibility="gone" />

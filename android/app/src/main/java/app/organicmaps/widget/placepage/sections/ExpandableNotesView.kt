@@ -32,6 +32,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentManager
 import app.organicmaps.R
+import app.organicmaps.sdk.util.NetworkGuard
 import app.organicmaps.sdk.util.NetworkPolicy
 import app.organicmaps.sdk.util.StringUtils
 import app.organicmaps.sdk.util.log.Logger
@@ -315,7 +316,7 @@ class ExpandableNotesView @JvmOverloads constructor(
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
                     val scheme = request.url.scheme?.lowercase(Locale.ROOT) ?: return null
                     if (scheme != "http" && scheme != "https") return null
-                    if (networkAllowed) return null
+                    if (networkAllowed && NetworkGuard.isDirect()) return null
                     return WebResourceResponse("text/plain", "UTF-8", null)
                 }
             }

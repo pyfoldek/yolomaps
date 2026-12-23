@@ -1,5 +1,6 @@
 package app.organicmaps.settings;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.View;
 import androidx.annotation.NonNull;
@@ -8,12 +9,16 @@ import androidx.annotation.XmlRes;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroupAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 import app.organicmaps.R;
 import app.organicmaps.util.WindowInsetUtils.ScrollableContentInsetsListener;
+import app.organicmaps.yolo.CardRows;
 
-abstract class BaseXmlSettingsFragment extends PreferenceFragmentCompat
+@SuppressLint("RestrictedApi")
+public abstract class BaseXmlSettingsFragment extends PreferenceFragmentCompat
 {
   protected abstract @XmlRes int getXmlResources();
 
@@ -35,8 +40,14 @@ abstract class BaseXmlSettingsFragment extends PreferenceFragmentCompat
   public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState)
   {
     super.onViewCreated(view, savedInstanceState);
-    view.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.bg_cards));
+    view.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.bg_window));
+    setDivider(null);
     RecyclerView recyclerView = getListView();
+    recyclerView.addItemDecoration(new CardRows(requireContext(), position -> {
+      final PreferenceGroupAdapter adapter = (PreferenceGroupAdapter) recyclerView.getAdapter();
+      return adapter != null && adapter.getItem(position) != null
+   && !(adapter.getItem(position) instanceof PreferenceCategory);
+    }));
     ViewCompat.setOnApplyWindowInsetsListener(recyclerView, new ScrollableContentInsetsListener(recyclerView));
   }
 

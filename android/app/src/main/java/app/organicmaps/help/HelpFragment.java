@@ -66,6 +66,12 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
     setupItem(R.id.openstreetmap, true, root);
     setupItem(R.id.faq, true, root);
     setupItem(R.id.report, isLandscape, root);
+    root.findViewById(R.id.yolo_about)
+        .setOnClickListener(v -> Utils.openUrl(requireActivity(), "https://organicmaps.app"));
+    // Channels of the original project: it does not support this fork.
+    for (int id : new int[] {R.id.news, R.id.email, R.id.telegram, R.id.instagram, R.id.facebook, R.id.twitter,
+                             R.id.matrix, R.id.mastodon, R.id.report})
+      root.findViewById(id).setVisibility(View.GONE);
 
     final TextView supportUsView = root.findViewById(R.id.support_us);
     if (BuildConfig.FLAVOR.equals("google") && !TextUtils.isEmpty(mDonateUrl))

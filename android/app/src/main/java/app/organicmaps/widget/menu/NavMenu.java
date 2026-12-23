@@ -23,6 +23,7 @@ import app.organicmaps.util.Graphics;
 import app.organicmaps.util.ThemeUtils;
 import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.Utils;
+import app.organicmaps.yolo.HudActivity;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import java.util.concurrent.TimeUnit;
@@ -119,6 +120,7 @@ public class NavMenu implements DefaultLifecycleObserver
     mTts.setOnClickListener(v -> onTtsClicked());
     mTrackRecording = bottomFrame.findViewById(R.id.track_recording);
     mTrackRecording.setOnClickListener(v -> mNavMenuListener.onTrackRecordingClicked());
+    bottomFrame.findViewById(R.id.hud_button).setOnClickListener(v -> HudActivity.start(mActivity));
     Button stop = bottomFrame.findViewById(R.id.stop);
     stop.setOnClickListener(v -> onStopClicked());
     UiUtils.updateRedButton(stop);

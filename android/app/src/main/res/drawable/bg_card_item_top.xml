@@ -8,8 +8,8 @@
       <corners
         android:bottomLeftRadius="0dp"
         android:bottomRightRadius="0dp"
-        android:topLeftRadius="@dimen/bookmark_card_corner_radius"
-        android:topRightRadius="@dimen/bookmark_card_corner_radius" />
+        android:topLeftRadius="?attr/yoloRadiusPill"
+        android:topRightRadius="?attr/yoloRadiusPill" />
     </shape>
   </item>
   <item android:id="@android:id/mask">
@@ -18,8 +18,8 @@
       <corners
         android:bottomLeftRadius="0dp"
         android:bottomRightRadius="0dp"
-        android:topLeftRadius="@dimen/bookmark_card_corner_radius"
-        android:topRightRadius="@dimen/bookmark_card_corner_radius" />
+        android:topLeftRadius="?attr/yoloRadiusPill"
+        android:topRightRadius="?attr/yoloRadiusPill" />
     </shape>
   </item>
 </ripple>

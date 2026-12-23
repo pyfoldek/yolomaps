@@ -1,16 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-  <style name="MwmTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar.Bridge">
-    <item name="materialCalendarStyle">@style/Widget.MaterialComponents.MaterialCalendar</item>
-    <item name="materialCalendarFullscreenTheme">@style/ThemeOverlay.MaterialComponents.MaterialCalendar.Fullscreen</item>
-    <item name="materialCalendarTheme">@style/ThemeOverlay.MaterialComponents.MaterialCalendar</item>
+  <style name="MwmTheme" parent="Theme.Material3.DayNight.NoActionBar">
+    <!-- The app styles plain Buttons with its own backgrounds, Material would replace them. -->
+    <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
+    <item name="dynamicColorThemeOverlay">@null</item>
+    <item name="preferenceTheme">@style/YoloPreferenceTheme</item>
+    <item name="switchStyle">@style/Widget.Material3.CompoundButton.MaterialSwitch</item>
+    <item name="toolbarStyle">@style/YoloToolbar</item>
+    <item name="homeAsUpIndicator">@drawable/ic_yolo_back</item>
+
+    <!-- Material 3 color roles, all of them come from the replaceable palette -->
+    <item name="colorOnPrimary">@color/yolo_on_primary</item>
+    <item name="colorPrimaryContainer">@color/yolo_primary_container</item>
+    <item name="colorOnPrimaryContainer">@color/yolo_on_primary_container</item>
+    <item name="colorPrimaryInverse">@color/yolo_primary_container</item>
+    <item name="colorSecondary">@color/yolo_primary</item>
+    <item name="colorOnSecondary">@color/yolo_on_primary</item>
+    <item name="colorSecondaryContainer">@color/yolo_primary_container</item>
+    <item name="colorOnSecondaryContainer">@color/yolo_on_primary_container</item>
+    <item name="colorTertiary">@color/yolo_primary</item>
+    <item name="colorOnTertiary">@color/yolo_on_primary</item>
+    <item name="colorTertiaryContainer">@color/yolo_primary_container</item>
+    <item name="colorOnTertiaryContainer">@color/yolo_on_primary_container</item>
+    <item name="android:colorBackground">@color/yolo_surface</item>
+    <item name="colorOnBackground">@color/yolo_on_surface</item>
+    <item name="colorSurface">@color/yolo_surface</item>
+    <item name="colorOnSurface">@color/yolo_on_surface</item>
+    <item name="colorSurfaceVariant">@color/yolo_card_high</item>
+    <item name="colorOnSurfaceVariant">@color/yolo_on_surface_variant</item>
+    <item name="colorSurfaceContainerLowest">@color/yolo_surface</item>
+    <item name="colorSurfaceContainerLow">@color/yolo_card</item>
+    <item name="colorSurfaceContainer">@color/yolo_card</item>
+    <item name="colorSurfaceContainerHigh">@color/yolo_card</item>
+    <item name="colorSurfaceContainerHighest">@color/yolo_card_highest</item>
+    <item name="colorSurfaceBright">@color/yolo_card_high</item>
+    <item name="colorSurfaceDim">@color/yolo_surface</item>
+    <item name="colorOutline">@color/yolo_outline</item>
+    <item name="colorOutlineVariant">@color/yolo_divider</item>
+    <item name="colorControlHighlight">@color/yolo_primary_soft</item>
+    <item name="colorControlActivated">@color/yolo_primary</item>
+
+    <!-- Rounding, replaced by the ThemeOverlay.Yolo.Corners overlays -->
+    <item name="yoloRadiusSmall">@dimen/corner_radius_small</item>
+    <item name="yoloRadiusMedium">@dimen/corner_radius_medium</item>
+    <item name="yoloRadiusLarge">@dimen/corner_radius_large</item>
+    <item name="yoloRadiusPill">@dimen/corner_radius_pill</item>
+    <item name="yoloRadiusSheet">@dimen/bottom_sheet_corner_radius</item>
+
     <item name="android:listViewStyle">@style/MwmWidget.ListView</item>
     <item name="android:textViewStyle">@style/MwmWidget.TextView</item>
     <item name="android:forceDarkAllowed" tools:targetApi="Q">false</item>
 
-    <item name="android:textColorPrimary">@color/text_dark</item>
-    <item name="android:textColorPrimaryInverse">@color/text_light</item>
-    <item name="android:textColorSecondary">@color/text_dark_subtitle</item>
+    <item name="android:textColorPrimary">@color/yolo_on_surface</item>
+    <item name="android:textColorPrimaryInverse">@color/yolo_on_primary</item>
+    <item name="android:textColorSecondary">@color/yolo_on_surface_variant</item>
     <item name="android:windowBackground">?windowBackgroundForced</item>
     <item name="android:colorPrimaryDark">@color/bg_primary_dark</item>
     <item name="android:windowSoftInputMode">stateUnspecified|adjustPan</item>
@@ -18,7 +61,7 @@
     <item name="android:colorBackgroundCacheHint">@null</item>
     <item name="android:windowActionBarOverlay">true</item>
     <item name="clickableBackground">?selectableItemBackground</item>
-    <item name="android:statusBarColor">?colorPrimary</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
     <item name="android:windowTranslucentNavigation">false</item>
     <item name="alertDialogTheme">@style/MwmTheme.AlertDialog</item>
     <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.App.SmallComponent</item>
@@ -27,33 +70,33 @@
     <item name="windowBackgroundForced">@color/bg_window</item>
     <item name="cardBackground">@color/bg_cards</item>
     <item name="searchToolbarTextAppearance">@style/MwmTextAppearance.Toolbar.Search</item>
-    <item name="searchToolbarEndIconTint">@android:color/white</item>
-    <item name="titleDialogTheme">@color/black_primary</item>
-    <item name="textDialogTheme">@color/black_secondary</item>
+    <item name="searchToolbarEndIconTint">@color/yolo_on_surface_variant</item>
+    <item name="titleDialogTheme">@color/yolo_on_surface</item>
+    <item name="textDialogTheme">@color/yolo_on_surface_variant</item>
     <item name="fullscreenDialogTheme">@style/MwmTheme.DialogFragment.Fullscreen</item>
-    <item name="colorPrimary">@color/bg_primary</item>
+    <item name="colorPrimary">@color/yolo_primary</item>
     <item name="colorControlNormal">?secondary</item>
     <item name="colorAccent">@color/base_accent</item>
     <item name="colorAccentTransparent">@color/base_accent_transparent</item>
-    <item name="colorBtnHighlight">@color/white_38</item>
+    <item name="colorBtnHighlight">@color/yolo_primary_soft</item>
     <item name="panel">@color/bg_panel</item>
-    <item name="colorLogo">@color/bg_primary</item>
-    <item name="iconTint">@color/black_54</item>
-    <item name="iconTintDisabled">@color/black_12</item>
+    <item name="colorLogo">@color/yolo_primary</item>
+    <item name="iconTint">@color/yolo_on_surface_variant</item>
+    <item name="iconTintDisabled">@color/yolo_disabled</item>
     <item name="iconTintActive">@color/yellow</item>
     <item name="iconTintLight">@color/icon_tint_light</item>
 
-    <item name="secondary">@color/text_dark_hint</item>
+    <item name="secondary">@color/yolo_hint</item>
     <item name="dividerHorizontal">@color/divider</item>
-    <item name="textSearchField">@color/text_dark</item>
-    <item name="textSearchFieldHint">@color/text_dark_hint</item>
+    <item name="textSearchField">@color/yolo_on_surface</item>
+    <item name="textSearchFieldHint">@color/yolo_hint</item>
     <item name="ppBackground">@color/bg_cards</item>
-    <item name="ppButtonsBackground">?panel</item>
-    <item name="ppFloatingMarkerIconColor">@color/black_54</item>
+    <item name="ppButtonsBackground">@color/yolo_card</item>
+    <item name="ppFloatingMarkerIconColor">@color/yolo_on_surface_variant</item>
 
     <item name="navNextTurnFrame">@drawable/bg_nav_next_turn</item>
     <item name="navNextNextTurnFrame">@drawable/bg_nav_next_next_turn</item>
-    <item name="navLanesBackgroundColor">@color/base_accent</item>
+    <item name="navLanesBackgroundColor">@color/yolo_primary_container</item>
     <item name="navLaneArrowActiveColor">@color/nav_lane_arrow_active</item>
     <item name="navLaneArrowInactiveColor">@color/nav_lane_arrow_inactive</item>
 
@@ -89,8 +132,8 @@
 
     <item name="android:listDivider">@drawable/list_divider</item>
 
-    <item name="transitPedestrianBackground">@color/black_4</item>
-    <item name="transitRulerBackground">@color/black_4</item>
+    <item name="transitPedestrianBackground">@color/yolo_card_high</item>
+    <item name="transitRulerBackground">@color/yolo_card_high</item>
     <item name="transitStepDivider">@drawable/dot_divider</item>
     <item name="accentColorSelector">@color/accent_color_selector</item>
     <item name="android:textAppearance">@style/TextAppearance</item>
@@ -114,11 +157,11 @@
     <item name="fontButton">@style/TextAppearance.MdcTypographyStyles.Button</item>
     <item name="fontCaption">@style/TextAppearance.MdcTypographyStyles.Caption</item>
     <item name="fontOverline">@style/TextAppearance.MdcTypographyStyles.Overline</item>
-    <item name="drivingOptionsViewBg">@color/light_green</item>
+    <item name="drivingOptionsViewBg">@color/yolo_primary_container</item>
     <item name="elevationProfilePropertyBg">@drawable/bg_rounded_rect</item>
-    <item name="elevationProfilePropIconTint">@color/black_secondary</item>
+    <item name="elevationProfilePropIconTint">@color/yolo_on_surface_variant</item>
     <item name="altitudeBg">@drawable/bg_altitude</item>
-    <item name="elevationProfileAxisLabelColor">@color/black_54</item>
+    <item name="elevationProfileAxisLabelColor">@color/yolo_on_surface_variant</item>
     <item name="elevationProfileYourLocationPinBg">@drawable/bg_your_location_pin</item>
     <item name="elevationProfileSelectedPointBg">@drawable/bg_point_desc</item>
     <item name="elevationProfileSelectedPointTriangle">@drawable/ic_triangle</item>

@@ -32,6 +32,7 @@ public class MapPlaceholderActivity extends AppCompatActivity implements Display
   @Override
   protected void onCreate(@Nullable Bundle savedInstanceState)
   {
+    app.organicmaps.yolo.YoloLook.applyTo(this);
     super.onCreate(savedInstanceState);
     final MwmApplication app = MwmApplication.from(this);
     mDisplayManager = app.getDisplayManager();

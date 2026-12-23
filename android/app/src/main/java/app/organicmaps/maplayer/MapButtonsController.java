@@ -40,6 +40,7 @@ import app.organicmaps.util.Utils;
 import app.organicmaps.util.WindowInsetUtils;
 import app.organicmaps.widget.menu.MyPositionButton;
 import app.organicmaps.widget.placepage.PlacePageViewModel;
+import app.organicmaps.yolo.YoloMapButtons;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.badge.BadgeUtils;
 import com.google.android.material.badge.ExperimentalBadgeUtils;
@@ -151,6 +152,11 @@ public class MapButtonsController extends Fragment
     }
     if (helpButton != null)
       helpButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.help));
+
+    final View parkingButton = mFrame.findViewById(R.id.btn_parking);
+    if (parkingButton != null)
+      parkingButton.setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.parking));
+    YoloMapButtons.setUp(mFrame, getViewLifecycleOwner());
 
     mSearchWheel =
         new SearchWheel(mFrame,
@@ -522,6 +528,7 @@ public class MapButtonsController extends Fragment
 
   public enum MapButtons
   {
+    parking,
     myPosition,
     toggleMapLayer,
     zoomIn,

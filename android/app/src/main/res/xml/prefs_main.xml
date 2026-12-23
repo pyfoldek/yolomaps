@@ -6,22 +6,44 @@
 
   <Preference
     android:key="@string/pref_osm_profile"
+      android:icon="@drawable/ic_openstreetmap"
     android:title="@string/profile"
     tools:summary="LongLongUsernameHere"
     app:singleLineTitle="false"
-    android:order="1" />
+    android:order="0" />
+  <androidx.preference.PreferenceCategory
+    android:key="yolo"
+    android:title="@string/app_name"
+    android:order="1">
+    <Preference
+      android:key="yolo_look"
+      android:icon="@drawable/ic_palette"
+      android:title="@string/yolo_look"
+      android:summary="@string/yolo_look_summary"
+      app:fragment="app.organicmaps.yolo.YoloLookFragment"
+      android:order="0" />
+    <Preference
+      android:key="yolo_privacy"
+      android:icon="@drawable/ic_yolo_shield"
+      android:title="@string/privacy"
+      android:summary="@string/yolo_privacy_summary"
+      app:fragment="app.organicmaps.yolo.YoloPrivacyFragment"
+      android:order="1" />
+  </androidx.preference.PreferenceCategory>
   <androidx.preference.PreferenceCategory
     android:key="@string/pref_settings_general"
     android:title="@string/prefs_group_general"
     android:order="2">
     <ListPreference
       android:key="@string/pref_map_appearance"
+      android:icon="@drawable/ic_yolo_moon"
       android:title="@string/pref_appearance_title"
       app:singleLineTitle="false"
       android:entries="@array/map_appearance"
       android:order="0" />
     <ListPreference
       android:key="@string/pref_munits"
+      android:icon="@drawable/ic_distance_travelled"
       android:title="@string/measurement_units"
       app:singleLineTitle="false"
       android:summary="@string/measurement_units_summary"
@@ -30,46 +52,54 @@
       android:order="1" />
     <SwitchPreferenceCompat
       android:key="@string/pref_show_zoom_buttons"
+      android:icon="@drawable/ic_plus"
       android:title="@string/pref_zoom_title"
       app:singleLineTitle="false"
       android:summary="@string/pref_zoom_summary"
       android:order="2" />
     <SwitchPreferenceCompat
       android:key="@string/pref_3d_buildings"
+      android:icon="@drawable/ic_building"
       android:title="@string/pref_map_3d_buildings_title"
       app:singleLineTitle="false"
       android:order="3" />
     <SwitchPreferenceCompat
       android:key="@string/pref_autodownload"
+      android:icon="@drawable/ic_download"
       android:title="@string/autodownload"
       app:singleLineTitle="false"
       android:order="4" />
     <SwitchPreferenceCompat
       android:key="@string/pref_show_downloaded_regions"
+      android:icon="@drawable/ic_explore"
       android:title="@string/show_downloaded_regions"
       app:singleLineTitle="false"
       android:defaultValue="true"
       android:order="5" />
     <SwitchPreferenceCompat
       android:key="@string/pref_large_fonts_size"
+      android:icon="@drawable/ic_type_text"
       android:title="@string/big_font"
       app:singleLineTitle="false"
       android:defaultValue="false"
       android:order="6" />
     <SwitchPreferenceCompat
       android:key="@string/pref_transliteration"
+      android:icon="@drawable/ic_type_text"
       android:title="@string/transliteration_title"
       app:singleLineTitle="false"
       android:defaultValue="false"
       android:order="7" />
     <Preference
       android:key="@string/pref_storage"
+      android:icon="@drawable/ic_storage_light"
       android:title="@string/maps_storage"
       app:singleLineTitle="false"
       android:summary="@string/maps_storage_summary"
       android:order="8" />
     <SwitchPreferenceCompat
       android:key="@string/pref_enable_logging"
+      android:icon="@drawable/ic_report_a_bug"
       android:title="@string/enable_logging"
       app:singleLineTitle="false"
       android:summary="@string/enable_logging_warning_message"
@@ -84,6 +114,7 @@
       android:order="13" />
     <ListPreference
       android:key="@string/pref_use_mobile_data"
+      android:icon="@drawable/ic_wifi"
       android:title="@string/mobile_data"
       app:singleLineTitle="false"
       android:summary="@string/mobile_data_description"
@@ -92,6 +123,7 @@
       android:order="14" />
     <ListPreference
       android:key="@string/pref_power_management"
+      android:icon="@drawable/ic_phone_android"
       android:title="@string/power_managment_title"
       app:singleLineTitle="false"
       android:summary="@string/power_managment_description"
@@ -100,6 +132,7 @@
       android:order="15" />
     <ListPreference
       android:key="@string/pref_bookmarks_text_placement"
+      android:icon="@drawable/ic_bookmarks_and_tracks"
       android:title="@string/bookmarks_text_placement_title"
       app:singleLineTitle="false"
       android:summary="@string/bookmarks_text_placement_description"
@@ -108,6 +141,7 @@
       android:order="16" />
     <SwitchPreferenceCompat
       android:key="@string/pref_keep_screen_on"
+      android:icon="@drawable/ic_phone_android"
       android:title="@string/enable_keep_screen_on"
       app:singleLineTitle="false"
       android:summary="@string/enable_keep_screen_on_description"
@@ -115,6 +149,7 @@
       android:order="17"/>
     <SwitchPreferenceCompat
       android:key="@string/pref_show_on_lock_screen"
+      android:icon="@drawable/ic_yolo_lock"
       android:title="@string/enable_show_on_lock_screen"
       app:singleLineTitle="false"
       android:summary="@string/enable_show_on_lock_screen_description"
@@ -122,12 +157,14 @@
       android:order="18"/>
     <Preference
       android:key="@string/pref_map_locale"
+      android:icon="@drawable/ic_website"
       android:title="@string/change_map_locale"
       app:singleLineTitle="false"
       android:persistent="false"
         android:order="19"/>
     <Preference
       android:key="@string/pref_bg_tiles_screen"
+      android:icon="@drawable/ic_layers"
       android:title="@string/pref_bg_tiles_title"
       app:singleLineTitle="false"
       android:persistent="false"
@@ -140,21 +177,25 @@
     android:order="3">
     <SwitchPreferenceCompat
       android:key="@string/pref_auto_night_in_navigation"
+      android:icon="@drawable/ic_yolo_moon"
       android:title="@string/pref_auto_night_in_navigation_title"
       app:singleLineTitle="false"
       android:order="1" />
     <SwitchPreferenceCompat
       android:key="@string/pref_3d"
+      android:icon="@drawable/ic_explore"
       android:title="@string/pref_map_3d_title"
       app:singleLineTitle="false"
       android:order="2" />
     <SwitchPreferenceCompat
       android:key="@string/pref_auto_zoom"
+      android:icon="@drawable/ic_search"
       android:title="@string/pref_map_auto_zoom"
       app:singleLineTitle="false"
       android:order="3" />
     <Preference
       android:key="@string/pref_tts_screen"
+      android:icon="@drawable/ic_voice_on"
       android:title="@string/pref_tts_enable_title"
       app:singleLineTitle="false"
       android:persistent="false"
@@ -162,6 +203,7 @@
     </Preference>
     <PreferenceScreen
       android:key="@string/prefs_routing"
+      android:icon="@drawable/ic_navigate_track"
       android:order="5"
       android:title="@string/driving_options_title">
     </PreferenceScreen>
@@ -172,6 +214,7 @@
     android:order="6">
     <SwitchPreferenceCompat
       android:key="@string/pref_play_services"
+      android:icon="@drawable/ic_location_crosshair"
       android:title="@string/google_play_services"
       app:singleLineTitle="false"
       android:summary="@string/pref_use_google_play"
@@ -179,17 +222,11 @@
       android:order="1" />
     <SwitchPreferenceCompat
       android:key="@string/pref_search_history"
+      android:icon="@drawable/ic_search_recent"
       android:title="@string/search_history_title"
       app:singleLineTitle="false"
       android:defaultValue="true"
       android:order="2" />
-    <Preference
-      android:key="@string/pref_bookmarks_backup"
-      android:title="@string/bookmarks_backup_title"
-      app:singleLineTitle="false"
-      android:summary="@string/bookmarks_backup_description"
-      android:persistent="false"
-      android:order="3" />
   </androidx.preference.PreferenceCategory>
   <androidx.preference.PreferenceCategory
     android:key="@string/pref_information"
@@ -197,6 +234,7 @@
     android:order="7">
     <Preference
       android:key="@string/pref_help"
+      android:icon="@drawable/ic_question_mark"
       android:title="@string/help"
       app:singleLineTitle="false"
       android:order="1">

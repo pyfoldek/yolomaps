@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:orientation="vertical"
+  android:paddingTop="@dimen/margin_base"
+  android:paddingBottom="@dimen/margin_base">
+
+  <TextView
+    android:id="@android:id/title"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/margin_base"
+    android:textAlignment="viewStart"
+    android:textAppearance="@style/MwmTextAppearance.Body1" />
+
+  <HorizontalScrollView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/margin_half_plus"
+    android:clipToPadding="false"
+    android:paddingHorizontal="@dimen/margin_base"
+    android:scrollbars="none">
+
+    <LinearLayout
+      android:id="@+id/palettes"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal" />
+  </HorizontalScrollView>
+</LinearLayout>

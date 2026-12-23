@@ -61,6 +61,9 @@ public enum ConnectionState
   @Nullable
   public NetworkInfo getActiveNetwork()
   {
+    if (NetworkGuard.isOffline())
+      return null;
+
     ConnectivityManager manager = ((ConnectivityManager) mContext.getSystemService(Context.CONNECTIVITY_SERVICE));
     if (manager == null)
       return null;

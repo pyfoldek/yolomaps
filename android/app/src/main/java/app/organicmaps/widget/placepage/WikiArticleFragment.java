@@ -48,6 +48,7 @@ public class WikiArticleFragment extends BaseMwmFragment
     mWebView = root.findViewById(R.id.webview);
     mWebView.setVerticalScrollBarEnabled(true);
     mWebView.getSettings().setBuiltInZoomControls(true);
+    mWebView.getSettings().setBlockNetworkLoads(!app.organicmaps.sdk.util.NetworkGuard.isDirect());
     mWebView.getSettings().setDisplayZoomControls(false);
     mWebView.setWebViewClient(new WebViewClient() {
       @Override

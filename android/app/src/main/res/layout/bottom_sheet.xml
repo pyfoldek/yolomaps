@@ -28,6 +28,19 @@
   <androidx.recyclerview.widget.RecyclerView
     android:id="@+id/bottomSheetMenuContainer"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="wrap_content"
+    android:clipToPadding="false" />
+
+  <TextView
+    android:id="@+id/yolo_credit"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?clickableBackground"
+    android:gravity="center"
+    android:padding="@dimen/margin_base"
+    android:text="@string/yolo_credit"
+    android:textColor="?colorPrimary"
+    android:textSize="@dimen/text_size_body_3"
+    android:visibility="gone" />
 
 </LinearLayout>

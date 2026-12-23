@@ -2,9 +2,9 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
   <item android:state_activated="true">
     <shape android:shape="rectangle">
-      <corners android:radius="@dimen/corner_radius_small" />
+      <corners android:radius="?attr/yoloRadiusSmall" />
       <solid android:color="@android:color/transparent" />
-      <stroke android:width="2dp" android:color="#249CF2" />
+      <stroke android:width="3dp" android:color="@color/yolo_primary" />
     </shape>
   </item>
   <item>

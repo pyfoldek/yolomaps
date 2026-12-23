@@ -205,7 +205,7 @@ public class SearchFragmentController extends Fragment implements SearchFragment
     mMinCollapsedPeekHeight = (int) getResources().getDimension(
         ThemeUtils.getResource(requireContext(), androidx.appcompat.R.attr.actionBarSize));
 
-    float topRadius = getResources().getDimension(R.dimen.bottom_sheet_corner_radius);
+    float topRadius = app.organicmaps.yolo.CardRows.dimension(requireContext(), R.attr.yoloRadiusSheet);
     int surface = MaterialColors.getColor(mSearchPageContainer, com.google.android.material.R.attr.colorSurface);
     mSearchPageContainer.setBackgroundColor(surface);
     mSearchPageContainer.setOutlineProvider(new ViewOutlineProvider() {

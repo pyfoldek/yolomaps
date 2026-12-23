@@ -41,6 +41,8 @@ import app.organicmaps.sdk.wear.WearBridge;
 import app.organicmaps.util.ThemeSwitcher;
 import app.organicmaps.util.Utils;
 import app.organicmaps.widget.TrackRecordingWidget;
+import app.organicmaps.yolo.YoloLook;
+import app.organicmaps.yolo.YoloPrivacy;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 
@@ -132,6 +134,8 @@ public class MwmApplication extends Application implements Application.ActivityL
     Logger.i(TAG, "Initializing application");
 
     sInstance = this;
+    YoloLook.applyToApplication(this);
+    YoloPrivacy.init(this);
 
     PreferenceManager.setDefaultValues(this, R.xml.prefs_main, false);
     mOrganicMaps = new OrganicMaps(getApplicationContext(), BuildConfig.FLAVOR, BuildConfig.APPLICATION_ID,
@@ -192,11 +196,15 @@ public class MwmApplication extends Application implements Application.ActivityL
 
   @Override
   public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState)
-  {}
+  {
+    YoloPrivacy.onActivityCreated(activity);
+  }
 
   @Override
   public void onActivityStarted(@NonNull Activity activity)
-  {}
+  {
+    YoloPrivacy.onActivityStarted(activity);
+  }
 
   @Override
   public void onActivityResumed(@NonNull Activity activity)
@@ -241,6 +249,7 @@ public class MwmApplication extends Application implements Application.ActivityL
   {
     Logger.d(TAG);
 
+    YoloPrivacy.onBackground(this);
     OsmUploadWork.startActionUploadOsmChanges(this);
     stopLocationInBackgroundIfUnused();
   }

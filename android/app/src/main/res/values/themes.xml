@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
   <style name="MwmTheme.Splash">
-    <item name="android:windowBackground">@color/bg_primary</item>
-    <item name="android:textColorPrimary">@color/white_primary</item>
-    <item name="android:navigationBarColor">@color/bg_primary</item>
-    <item name="android:statusBarColor">@color/bg_primary</item>
+    <item name="android:windowBackground">@color/yolo_surface</item>
+    <item name="android:navigationBarColor">@color/yolo_surface</item>
+    <item name="android:statusBarColor">@color/yolo_surface</item>
 
     <item name="android:windowSplashScreenBackground" tools:targetApi="31">?android:windowBackground</item>
     <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="31">@drawable/system_splash</item>
@@ -26,14 +25,36 @@
     <item name="android:windowBackground">@color/bg_cards</item>
   </style>
 
-  <style name="MwmTheme.AlertDialog" parent="Theme.MaterialComponents.DayNight.Dialog.Alert">
+  <style name="MwmTheme.AlertDialog" parent="Theme.Material3.DayNight.Dialog.Alert">
+    <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
+    <item name="dynamicColorThemeOverlay">@null</item>
+    <item name="android:textColorSecondary">@color/yolo_on_surface_variant</item>
+    <item name="colorOnPrimary">@color/yolo_on_primary</item>
+    <item name="colorPrimaryContainer">@color/yolo_primary_container</item>
+    <item name="colorOnPrimaryContainer">@color/yolo_on_primary_container</item>
+    <item name="colorSecondary">@color/yolo_primary</item>
+    <item name="colorOnSecondary">@color/yolo_on_primary</item>
+    <item name="colorSecondaryContainer">@color/yolo_primary_container</item>
+    <item name="colorOnSecondaryContainer">@color/yolo_on_primary_container</item>
+    <item name="colorTertiaryContainer">@color/yolo_primary_container</item>
+    <item name="colorOnTertiaryContainer">@color/yolo_on_primary_container</item>
+    <item name="colorSurface">@color/yolo_card</item>
+    <item name="colorOnSurface">@color/yolo_on_surface</item>
+    <item name="colorSurfaceVariant">@color/yolo_card_high</item>
+    <item name="colorOnSurfaceVariant">@color/yolo_on_surface_variant</item>
+    <item name="colorSurfaceContainerHigh">@color/yolo_card</item>
+    <item name="colorSurfaceContainerHighest">@color/yolo_card_highest</item>
+    <item name="colorOutline">@color/yolo_outline</item>
+    <item name="colorOutlineVariant">@color/yolo_divider</item>
+    <item name="colorControlNormal">@color/yolo_on_surface_variant</item>
+    <item name="colorControlHighlight">@color/yolo_primary_soft</item>
     <item name="colorAccent">?buttonDialogTextColor</item>
     <item name="colorPrimary">?buttonDialogTextColor</item>
     <item name="android:textColorPrimary">?textDialogTheme</item>
     <item name="android:textSize">@dimen/text_size_body_1</item>
     <item name="android:windowTitleStyle">@style/MwmTheme.DialogTitleStyle</item>
     <item name="alertDialogStyle">@style/MwmWidget.AlertDialog</item>
-    <item name="android:dialogCornerRadius" tools:targetApi="p">@dimen/dialog_corner_radius</item>
+    <item name="android:dialogCornerRadius" tools:targetApi="p">?attr/yoloRadiusSheet</item>
     <item name="android:windowBackground">@drawable/bg_dialog_window</item>
   </style>
 
@@ -51,14 +72,14 @@
     <item name="android:fontFamily">@string/robotoMedium</item>
   </style>
 
-  <style name="MwmTheme.DialogFragment.Fullscreen" parent="Theme.AppCompat.DayNight">
+  <style name="MwmTheme.DialogFragment.Fullscreen" parent="MwmTheme">
     <item name="colorPrimary">@color/bg_primary</item>
-    <item name="android:colorPrimaryDark">?statusBar</item>
+    <item name="android:colorPrimaryDark">@color/yolo_surface</item>
     <item name="colorAccent">@color/base_accent</item>
     <item name="clickableBackground">?selectableItemBackground</item>
-    <item name="colorControlNormal">@color/text_light_hint</item>
+    <item name="colorControlNormal">@color/yolo_on_surface_variant</item>
     <item name="android:windowIsFloating">false</item>
-    <item name="android:textColorHint">@color/text_dark_hint</item>
+    <item name="android:textColorHint">@color/yolo_hint</item>
     <item name="android:textViewStyle">@style/MwmWidget.TextView</item>
     <item name="android:colorBackgroundCacheHint">@null</item>
     <item name="android:fontFamily">@string/robotoRegular</item>
@@ -69,7 +90,7 @@
   <style name="MwmTheme.DialogFragment.Fullscreen.Opaque" parent="MwmTheme.DialogFragment.Fullscreen">
     <item name="android:windowTranslucentStatus">false</item>
     <item name="android:windowSoftInputMode">adjustResize</item>
-    <item name="android:statusBarColor">@color/bg_primary</item>
+    <item name="android:statusBarColor">?windowBackgroundForced</item>
   </style>
 
   <style name="MwmTheme.DialogFragment.NoFullscreen" parent="MwmTheme.DialogFragment.Fullscreen">
@@ -84,7 +105,7 @@
     <item name="android:navigationBarColor">@android:color/transparent</item>
   </style>
 
-  <style name="MwmTheme.DialogFragment.Rounded" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+  <style name="MwmTheme.DialogFragment.Rounded" parent="ThemeOverlay.Material3.Dialog.Alert">
     <item name="android:windowBackground">@drawable/bg_dialog_window</item>
   </style>
 
@@ -120,10 +141,10 @@
   </style>
 
   <style name="MwmTheme.Navigation">
-    <item name="iconTint">@color/white_primary</item>
+    <item name="iconTint">@color/yolo_on_primary_container</item>
   </style>
 
   <style name="PopupMenu" parent="ThemeOverlay.AppCompat.DayNight">
-    <item name="android:popupBackground">?windowBackgroundForced</item>
+    <item name="android:popupBackground">@drawable/bg_yolo_popup</item>
   </style>
 </resources>

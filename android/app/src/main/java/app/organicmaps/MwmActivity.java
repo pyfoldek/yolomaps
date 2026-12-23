@@ -124,6 +124,7 @@ import app.organicmaps.util.bottomsheet.MenuBottomSheetItem;
 import app.organicmaps.widget.menu.NavMenu;
 import app.organicmaps.widget.placepage.PlacePageController;
 import app.organicmaps.widget.placepage.PlacePageViewModel;
+import app.organicmaps.yolo.Parking;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
@@ -152,7 +153,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
   private boolean mIntentConsumed = false;
   private boolean mPreciseLocationDialogShown = false;
 
-  private static final String MAIN_MENU_ID = "MAIN_MENU_BOTTOM_SHEET";
+  private static final String MAIN_MENU_ID = MenuBottomSheetFragment.MAIN_MENU_ID;
   private static final String LAYERS_MENU_ID = "LAYERS_MENU_BOTTOM_SHEET";
 
   private static final String POWER_SAVE_DISCLAIMER_SHOWN = "POWER_SAVE_DISCLAIMER_SHOWN";
@@ -875,6 +876,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
       showBottomSheet(MAIN_MENU_ID);
     }
     case help -> showHelp();
+    case parking -> Parking.onClick(this);
     case trackRecordingStatus -> toggleTrackRecordingPP();
     }
   }
@@ -2270,14 +2272,23 @@ public class MwmActivity extends BaseMwmFragmentActivity
                                         this::onAddPlaceOptionSelected));
       items.add(new MenuBottomSheetItem(R.string.download_maps, R.drawable.ic_download, getDownloadMapsCounter(),
                                         this::onDownloadMapsOptionSelected));
-      mDonatesUrl = Utils.getDonateUrl(getApplicationContext());
-      if (!TextUtils.isEmpty(mDonatesUrl))
-        items.add(new MenuBottomSheetItem(R.string.donate, R.drawable.ic_donate, this::onDonateOptionSelected));
       items.add(new MenuBottomSheetItem(R.string.settings, R.drawable.ic_settings, this::onSettingsOptionSelected));
       items.add(new MenuBottomSheetItem(R.string.start_track_recording, R.drawable.ic_track_recording_off, -1,
                                         this::onTrackRecordingOptionSelected));
       items.add(new MenuBottomSheetItem(R.string.share_my_location, R.drawable.ic_share,
                                         this::onShareLocationOptionSelected));
+      items.add(new MenuBottomSheetItem(R.string.yolo_look, R.drawable.ic_palette, () -> {
+        closeFloatingPanels();
+        SettingsActivity.startForLook(this);
+      }));
+      items.add(new MenuBottomSheetItem(R.string.privacy, R.drawable.ic_yolo_shield, () -> {
+        closeFloatingPanels();
+        SettingsActivity.startForPrivacy(this);
+      }));
+      items.add(new MenuBottomSheetItem(R.string.about_menu_title, R.drawable.ic_question_mark, () -> {
+        closeFloatingPanels();
+        showHelp();
+      }));
       return items;
     }
     return null;

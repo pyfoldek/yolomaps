@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+  <PreferenceCategory android:title="@string/yolo_network">
+    <SwitchPreferenceCompat
+      android:key="offline"
+      android:icon="@drawable/ic_yolo_offline"
+      android:title="@string/yolo_offline"
+      android:summary="@string/yolo_offline_summary"
+      android:defaultValue="false" />
+    <ListPreference
+      android:key="proxy"
+      android:icon="@drawable/ic_yolo_shield"
+      android:title="@string/yolo_proxy"
+      android:defaultValue="off"
+      android:entries="@array/yolo_proxy_names"
+      android:entryValues="@array/yolo_proxy_values"
+      app:useSimpleSummaryProvider="true" />
+    <EditTextPreference
+      android:key="proxy_address"
+      android:icon="@drawable/ic_website"
+      android:title="@string/yolo_proxy_address"
+      android:dialogTitle="@string/yolo_proxy_address"
+      app:useSimpleSummaryProvider="true" />
+  </PreferenceCategory>
+  <PreferenceCategory android:title="@string/yolo_protection">
+    <SwitchPreferenceCompat
+      android:key="lock"
+      android:icon="@drawable/ic_yolo_lock"
+      android:title="@string/yolo_lock"
+      android:summary="@string/yolo_lock_summary"
+      android:defaultValue="false" />
+    <SwitchPreferenceCompat
+      android:key="secure_screen"
+      android:icon="@drawable/ic_hide"
+      android:title="@string/yolo_secure"
+      android:summary="@string/yolo_secure_summary"
+      android:defaultValue="false" />
+  </PreferenceCategory>
+  <PreferenceCategory android:title="@string/yolo_traces">
+    <SwitchPreferenceCompat
+      android:key="clear_on_exit"
+      android:icon="@drawable/ic_search_recent"
+      android:title="@string/yolo_clear"
+      android:summary="@string/yolo_clear_summary"
+      android:defaultValue="false" />
+    <Preference
+      android:key="wipe"
+      android:icon="@drawable/ic_delete"
+      android:title="@string/yolo_wipe_title"
+      android:summary="@string/yolo_wipe_summary" />
+  </PreferenceCategory>
+</PreferenceScreen>

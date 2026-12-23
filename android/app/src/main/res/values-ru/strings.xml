@@ -35,7 +35,7 @@
     <string name="country_status_download_failed">Ошибка загрузки</string>
     <!-- Button text for the button under the country_status_download_failed message -->
     <string name="try_again">Попробуйте ещё раз</string>
-    <string name="about_menu_title">Про Organic Maps</string>
+    <string name="about_menu_title">О приложении</string>
     <!-- Text in About screen -->
     <string name="about_headline">Бесплатно для всех, сделано с любовью</string>
     <!-- Text in About screen -->

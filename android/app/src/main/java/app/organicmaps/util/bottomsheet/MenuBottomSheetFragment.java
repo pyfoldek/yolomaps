@@ -13,11 +13,13 @@ import androidx.annotation.Nullable;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import app.organicmaps.R;
 import app.organicmaps.util.ThemeUtils;
 import app.organicmaps.util.UiUtils;
+import app.organicmaps.util.Utils;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -26,6 +28,9 @@ import java.util.Objects;
 
 public class MenuBottomSheetFragment extends BottomSheetDialogFragment
 {
+  public static final String MAIN_MENU_ID = "MAIN_MENU_BOTTOM_SHEET";
+  private static final int TILE_COLUMNS = 3;
+
   @Nullable
   private ArrayList<MenuBottomSheetItem> mMenuBottomSheetItems;
   @Nullable
@@ -110,9 +115,21 @@ public class MenuBottomSheetFragment extends BottomSheetDialogFragment
 
     if (mMenuBottomSheetItems != null)
     {
-      MenuAdapter menuAdapter = new MenuAdapter(mMenuBottomSheetItems, this::dismiss);
+      // Only the main menu is shown as tiles, it also credits the project the app is based on.
+      final boolean tiles = getArguments() != null && MAIN_MENU_ID.equals(getArguments().getString("id"));
+      MenuAdapter menuAdapter = new MenuAdapter(
+          mMenuBottomSheetItems, tiles ? R.layout.yolo_menu_tile : R.layout.bottom_sheet_menu_item, this::dismiss);
       recyclerView.setAdapter(menuAdapter);
-      recyclerView.setLayoutManager(new LinearLayoutManager(requireActivity()));
+      recyclerView.setLayoutManager(tiles ? new GridLayoutManager(requireActivity(), TILE_COLUMNS)
+                                          : new LinearLayoutManager(requireActivity()));
+      if (tiles)
+      {
+        final int padding = getResources().getDimensionPixelSize(R.dimen.margin_half);
+        recyclerView.setPadding(padding, padding, padding, 0);
+        final View credit = view.findViewById(R.id.yolo_credit);
+        credit.setVisibility(View.VISIBLE);
+        credit.setOnClickListener(v -> Utils.openUrl(requireContext(), "https://organicmaps.app"));
+      }
     }
     if (mHeaderFragment != null)
       getChildFragmentManager().beginTransaction().add(R.id.bottom_sheet_menu_header, mHeaderFragment).commit();
