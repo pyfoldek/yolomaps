@@ -465,6 +465,7 @@ public class SearchFragment extends Fragment implements SearchListener, Categori
 
     mResults.setLayoutManager(new LinearLayoutManager(view.getContext()));
     mResults.setAdapter(mSearchAdapter);
+    mResults.addItemDecoration(CardRows.all(requireContext()));
 
     mPager.setClipToPadding(false);
     // Store insets and dispatch to tab fragment RecyclerViews.

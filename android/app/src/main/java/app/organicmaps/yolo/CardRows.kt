@@ -34,12 +34,14 @@ class CardRows(context: Context, private val isRow: (position: Int) -> Boolean) 
         val last = position == state.itemCount - 1 || !isRow(position + 1)
         outRect.set(side, if (first) 4 * gap else gap, side, if (last) 4 * gap else 0)
         val shape = (if (first) FIRST else 0) or (if (last) LAST else 0)
-        if (view.getTag(R.id.yolo_card_shape) == shape)
+        // Adapters may replace the background when they bind a row.
+        if (view.getTag(R.id.yolo_card_shape) == shape && view.background === view.getTag(R.id.yolo_card_background))
             return
-        view.setTag(R.id.yolo_card_shape, shape)
         val background = background(if (first) outer else inner, if (last) outer else inner)
         val padding = Rect(view.paddingLeft, view.paddingTop, view.paddingRight, view.paddingBottom)
         view.background = background
+        view.setTag(R.id.yolo_card_shape, shape)
+        view.setTag(R.id.yolo_card_background, background)
         view.setPadding(padding.left, padding.top, padding.right, padding.bottom)
     }
 

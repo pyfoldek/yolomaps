@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <item name="yolo_card_shape" type="id" />
+  <item name="yolo_card_background" type="id" />
 </resources>

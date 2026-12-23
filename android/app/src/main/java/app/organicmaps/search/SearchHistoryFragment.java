@@ -51,6 +51,7 @@ public class SearchHistoryFragment extends BaseMwmRecyclerFragment<SearchHistory
     super.onViewCreated(view, savedInstanceState);
     ViewCompat.setOnApplyWindowInsetsListener(getRecyclerView(), null);
     getRecyclerView().setLayoutManager(new LinearLayoutManager(view.getContext()));
+    getRecyclerView().addItemDecoration(CardRows.all(requireContext()));
     mPlaceHolder = view.findViewById(R.id.placeholder);
     mPlaceHolder.setContent(R.string.search_history_title, R.string.search_history_text);
 
