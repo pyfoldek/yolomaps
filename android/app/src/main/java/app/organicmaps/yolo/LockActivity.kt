@@ -30,7 +30,7 @@ class LockActivity : AppCompatActivity() {
     @Suppress("DEPRECATION")
     private fun ask() {
         val intent = (getSystemService(KEYGUARD_SERVICE) as KeyguardManager)
-            .createConfirmDeviceCredentialIntent(getString(R.string.app_name), getString(R.string.yolo_lock_reason))
+            .createConfirmDeviceCredentialIntent(getString(app.organicmaps.branding.R.string.app_name), getString(R.string.yolo_lock_reason))
         if (intent != null) {
             confirm.launch(intent)
         } else {

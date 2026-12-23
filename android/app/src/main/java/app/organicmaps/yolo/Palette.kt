@@ -10,7 +10,7 @@ import kotlin.math.pow
 import kotlin.math.sin
 
 /** Tonal family of a role: neutral, neutral variant, primary, container. */
-private enum class Family { N, V, P, C }
+internal enum class Family { N, V, P, C }
 
 /**
  * One color of the interface. Tone is CIE L*, exactly as in Material 3.
