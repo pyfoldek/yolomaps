@@ -1,0 +1,90 @@
+name: YoloMaps
+on:
+  push:
+    branches: [yolo]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: yolomaps-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  JAVA_HOME: /usr/lib/jvm/temurin-21-jdk-amd64
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 20
+          filter: blob:none
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+      - name: Unit tests and screen previews
+        working-directory: android
+        run: ./gradlew -Parm64 :app:testYoloDebugUnitTest --continue --console=plain
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: previews
+          path: android/app/build/previews
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-report
+          path: android/app/build/reports/tests
+          if-no-files-found: ignore
+
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - run: sudo apt-get update -y && sudo apt-get install -y ninja-build
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 20
+          filter: blob:none
+      - run: git submodule update --depth 1 --init --recursive --jobs=40
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - uses: hendrikmuhs/ccache-action@v1.2.24
+        with:
+          key: yolomaps-arm64
+          max-size: 2G
+      - name: Unpack the signing key
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE"
+          echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/yolomaps.jks"
+          cat > android/app/secure.properties <<EOF
+          ext {
+            spropStoreFile = '$RUNNER_TEMP/yolomaps.jks'
+            spropStorePassword = '$PASSWORD'
+            spropKeyAlias = 'yolomaps'
+            spropKeyPassword = '$PASSWORD'
+          }
+          EOF
+      - name: Build
+        working-directory: android
+        env:
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+        run: ./gradlew -Parm64 :app:assembleYoloRelease --console=plain
+      - name: Check the signature and permissions
+        run: |
+          cp android/app/build/outputs/apk/yolo/release/*.apk YoloMaps.apk
+          TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$TOOLS/apksigner" verify --print-certs YoloMaps.apk
+          "$TOOLS/aapt2" dump badging YoloMaps.apk | grep -E "^package|permission|native-code"
+          ls -l YoloMaps.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: YoloMaps
+          path: YoloMaps.apk
+          if-no-files-found: error

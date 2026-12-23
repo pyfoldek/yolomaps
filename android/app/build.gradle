@@ -108,6 +108,14 @@ android {
       proguardFile 'proguard-rules-readable.pro'
     }
 
+    // YoloMaps: no Google libraries, world map inside the APK.
+    yolo {
+      dimension 'default'
+      versionName = '1.0.0'
+      buildConfigField 'String', 'SUPPORT_MAIL', '""'
+      proguardFile 'proguard-rules-readable.pro'
+    }
+
     huawei {
       dimension 'default'
       versionName = android.defaultConfig.versionName + '-Huawei'
@@ -236,11 +244,13 @@ dependencies {
   // World maps
   googleImplementation project(':sdk:maps:world')
   huaweiImplementation project(':sdk:maps:world')
+  yoloImplementation project(':sdk:maps:world')
 
   webImplementation project(':sdk:location:gms:google')
   googleImplementation project(':sdk:location:gms:google')
   huaweiImplementation project(':sdk:location:gms:google')
   fdroidImplementation project(':sdk:location:gms:foss')
+  yoloImplementation project(':sdk:location:gms:foss')
 
   // Wear OS phone-side seam (interface + registry + no-op); wear-protocol arrives transitively.
   // The Google publisher that plugs into it is declared in the afterEvaluate block above.
@@ -312,7 +322,7 @@ def allowedPermissions = [
     // app.organicmaps.(debug|beta|profileable)
     // app.organicmaps.web
     // app.organicmaps.web.(debug|beta|profileable)
-    ~/name='app\.organicmaps(\.web)?(\.debug|\.beta|\.profileable)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'/
+    ~/name='org\.pyfold\.yolomaps(\.web)?(\.debug|\.beta|\.profileable)?\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'/
 ]
 registerCheckApkPermissionsTasks(project, allowedPermissions)
 
