@@ -6,6 +6,7 @@ import androidx.annotation.NonNull;
 import androidx.core.view.ViewCompat;
 import app.organicmaps.R;
 import app.organicmaps.base.BaseMwmRecyclerFragment;
+import app.organicmaps.yolo.CardRows;
 
 public class SearchCategoriesFragment
     extends BaseMwmRecyclerFragment<CategoriesAdapter> implements CategoriesAdapter.CategoriesUiListener
@@ -14,6 +15,7 @@ public class SearchCategoriesFragment
   public void onViewCreated(View view, Bundle savedInstanceState)
   {
     super.onViewCreated(view, savedInstanceState);
+    getRecyclerView().addItemDecoration(CardRows.all(requireContext()));
     ViewCompat.setOnApplyWindowInsetsListener(getRecyclerView(), null);
     getAdapter().updateCategories(this);
 

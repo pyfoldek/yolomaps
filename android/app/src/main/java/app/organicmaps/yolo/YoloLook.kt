@@ -77,10 +77,7 @@ object YoloLook {
         val old = base.resources.configuration
         val config = Configuration()
         config.densityDpi = (old.densityDpi * scale / 100f).roundToInt()
-        // The space measured in dp shrinks as dp grows, layouts are chosen by it.
-        config.screenWidthDp = old.screenWidthDp * 100 / scale
-        config.screenHeightDp = old.screenHeightDp * 100 / scale
-        config.smallestScreenWidthDp = old.smallestScreenWidthDp * 100 / scale
+        // The screen size is not overridden: the map survives rotation and would keep the old one.
         return base.createConfigurationContext(config)
     }
 

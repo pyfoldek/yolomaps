@@ -59,7 +59,7 @@ class PreviewTest {
     }
 
     private fun inBothThemes(name: String, fill: (Host, ViewGroup) -> Unit) {
-        for (theme in listOf("notnight", "night")) {
+        for (theme in listOf("night", "notnight")) {
             RuntimeEnvironment.setQualifiers("+$theme")
             val controller = Robolectric.buildActivity(Host::class.java).setup()
             val root = controller.get().findViewById<ViewGroup>(android.R.id.custom)
@@ -104,7 +104,7 @@ class PreviewTest {
         val items = arrayListOf(
             MenuBottomSheetItem(R.string.placepage_add_place_button, R.drawable.ic_plus) {},
             MenuBottomSheetItem(R.string.download_maps, R.drawable.ic_download, 3) {},
-            MenuBottomSheetItem(R.string.start_track_recording, R.drawable.ic_track_recording_off) {},
+            MenuBottomSheetItem(R.string.start_track_recording, R.drawable.ic_distance_travelled) {},
             MenuBottomSheetItem(R.string.settings, R.drawable.ic_settings) {},
             MenuBottomSheetItem(R.string.share_my_location, R.drawable.ic_share) {},
             MenuBottomSheetItem(R.string.yolo_look, R.drawable.ic_palette) {},
@@ -125,6 +125,45 @@ class PreviewTest {
 
     @Test
     fun privacy() = fragment("settings-privacy") { YoloPrivacyFragment() }
+
+    private class Rows(private val layouts: List<Int>, private val texts: List<String>) :
+        RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+        override fun getItemCount() = layouts.size
+        override fun getItemViewType(position: Int) = layouts[position]
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
+            object : RecyclerView.ViewHolder(
+                android.view.LayoutInflater.from(parent.context).inflate(viewType, parent, false)) {}
+
+        override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+            val ids = listOf(R.id.title, R.id.name, R.id.description, R.id.region, R.id.size, R.id.distance)
+            val views = ids.mapNotNull { holder.itemView.findViewById<TextView>(it) }
+                .ifEmpty { listOfNotNull(holder.itemView as? TextView) }
+            views.forEachIndexed { i, view -> view.text = texts[(position + i) % texts.size] }
+        }
+    }
+
+    private fun rows(name: String, layouts: List<Int>, texts: List<String>) = inBothThemes(name) { activity, root ->
+        root.setBackgroundColor(activity.getColor(R.color.bg_window))
+        root.addView(RecyclerView(activity).apply {
+            layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
+            adapter = Rows(layouts, texts)
+            addItemDecoration(CardRows(activity) { layouts[it] != R.layout.downloader_item_header })
+        })
+    }
+
+    @Test
+    fun searchResults() = rows("search", List(6) { R.layout.item_search_result }, listOf("Кофейня", "Аптека", "Парк"))
+
+    @Test
+    fun searchHistory() = rows("search-history", List(5) { R.layout.item_search_recent }, listOf("кофе", "аптека"))
+
+    @Test
+    fun downloader() = rows("downloader", listOf(R.layout.downloader_item_header) +
+        List(3) { R.layout.downloader_item } + R.layout.downloader_item_header + List(5) { R.layout.downloader_item },
+        listOf("Россия", "Армения", "Грузия"))
+
+    @Test
+    fun bookmarks() = rows("bookmarks", List(4) { R.layout.item_bookmark_category }, listOf("Мои метки", "Поездка"))
 
     @Test
     fun lock() = layout("lock", R.layout.yolo_lock)

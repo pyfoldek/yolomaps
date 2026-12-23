@@ -210,6 +210,7 @@ public class MwmApplication extends Application implements Application.ActivityL
   public void onActivityResumed(@NonNull Activity activity)
   {
     Logger.d(TAG, "activity = " + activity);
+    YoloPrivacy.onActivityResumed(activity);
     Utils.showOnLockScreen(Config.isShowOnLockScreenEnabled(), activity);
     getSensorHelper().setRotation(activity.getWindowManager().getDefaultDisplay().getRotation());
     mTopActivity = new WeakReference<>(activity);

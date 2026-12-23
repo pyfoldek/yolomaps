@@ -27,6 +27,13 @@ class LockActivity : AppCompatActivity() {
             ask()
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Another instance above this one has already been unlocked.
+        if (!YoloPrivacy.isLocked)
+            finish()
+    }
+
     @Suppress("DEPRECATION")
     private fun ask() {
         val intent = (getSystemService(KEYGUARD_SERVICE) as KeyguardManager)

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.view.View
 import android.view.WindowManager
 import app.organicmaps.MwmApplication
+import app.organicmaps.SplashActivity
 import app.organicmaps.sdk.Framework
 import app.organicmaps.sdk.routing.RoutingController
 import app.organicmaps.sdk.search.SearchRecents
@@ -56,13 +57,23 @@ object YoloPrivacy {
 
     @JvmStatic
     fun onActivityStarted(activity: Activity) {
-        if (activity is LockActivity)
+        // The splash screen shows nothing and is replaced by the map at once.
+        if (activity is LockActivity || activity is SplashActivity)
             return
         val hide = locked && isLockEnabled(activity)
         activity.window.decorView.visibility = if (hide) View.INVISIBLE else View.VISIBLE
         if (hide)
             activity.startActivity(Intent(activity, LockActivity::class.java))
     }
+
+    /** The lock may be opened so fast that the screen under it is not even stopped, and so not started again. */
+    @JvmStatic
+    fun onActivityResumed(activity: Activity) {
+        if (!locked)
+            activity.window.decorView.visibility = View.VISIBLE
+    }
+
+    val isLocked get() = locked
 
     fun unlock() {
         locked = false

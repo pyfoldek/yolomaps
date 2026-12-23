@@ -9,12 +9,14 @@
     android:id="@+id/title"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="@dimen/margin_base"
-    android:paddingTop="@dimen/margin_half"
-    android:paddingBottom="@dimen/margin_half"
+    android:paddingStart="28dp"
+    android:paddingTop="@dimen/margin_base"
+    android:fontFamily="@string/robotoMedium"
+    android:paddingBottom="@dimen/margin_quarter"
     android:layout_marginEnd="@dimen/margin_base"
-    android:background="?cardBackground"
     android:textAppearance="@style/MwmTextAppearance.Caption"
+    android:textColor="?colorPrimary"
+    android:textSize="@dimen/text_size_body_3"
     tools:text="Downloaded"
     tools:background="#80FF0000"/>
 </FrameLayout>

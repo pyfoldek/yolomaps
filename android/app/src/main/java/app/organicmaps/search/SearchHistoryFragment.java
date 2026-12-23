@@ -14,6 +14,7 @@ import app.organicmaps.base.BaseMwmRecyclerFragment;
 import app.organicmaps.sdk.search.SearchRecents;
 import app.organicmaps.util.UiUtils;
 import app.organicmaps.widget.PlaceholderView;
+import app.organicmaps.yolo.CardRows;
 
 public class SearchHistoryFragment extends BaseMwmRecyclerFragment<SearchHistoryAdapter>
 {

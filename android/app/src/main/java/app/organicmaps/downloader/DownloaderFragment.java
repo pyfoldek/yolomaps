@@ -21,6 +21,7 @@ import app.organicmaps.sdk.search.SearchEngine;
 import app.organicmaps.util.bottomsheet.MenuBottomSheetFragment;
 import app.organicmaps.util.bottomsheet.MenuBottomSheetItem;
 import app.organicmaps.widget.PlaceholderView;
+import app.organicmaps.yolo.CardRows;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -155,6 +156,10 @@ public class DownloaderFragment
     SearchEngine.INSTANCE.addMapListener(mSearchListener);
 
     getRecyclerView().addOnScrollListener(mScrollListener);
+    getRecyclerView().addItemDecoration(
+        new CardRows(requireContext(), position
+                     -> mAdapter != null && position < mAdapter.getItemCount()
+                            && mAdapter.getItemViewType(position) == DownloaderAdapter.TYPE_COUNTRY));
     if (mAdapter != null)
     {
       mAdapter.refreshData();

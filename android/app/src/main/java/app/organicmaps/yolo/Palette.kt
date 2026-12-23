@@ -122,6 +122,8 @@ class Palette(seed: Int) {
 
         /** Opaque color of the given lightness; chroma is lowered until the color fits sRGB. */
         internal fun tone(chroma: Double, hue: Double, lightness: Double): Int {
+            if (lightness <= 0)
+                return 0xFF000000.toInt()
             var c = chroma
             while (true) {
                 val fy = (lightness + 16) / 116
