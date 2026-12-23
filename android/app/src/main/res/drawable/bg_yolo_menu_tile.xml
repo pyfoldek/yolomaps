@@ -3,7 +3,7 @@
   <item>
     <shape>
       <corners android:radius="?attr/yoloRadiusLarge" />
-      <solid android:color="@color/yolo_card_high" />
+      <solid android:color="@color/yolo_card" />
     </shape>
   </item>
 </ripple>

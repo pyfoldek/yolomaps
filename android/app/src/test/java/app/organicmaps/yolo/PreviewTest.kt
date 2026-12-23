@@ -78,6 +78,23 @@ class PreviewTest {
         }
     }
 
+    /** The theme is switched while the app is running, colors of the previous one must not stick. */
+    @Test
+    fun iconsFollowTheTheme() {
+        for (night in listOf(true, false, true)) {
+            androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(if (night) 2 else 1)
+            val controller = Robolectric.buildActivity(Host::class.java).setup()
+            val activity = controller.get()
+            val button = activity.layoutInflater.inflate(R.layout.map_buttons_layers, FrameLayout(activity), true)
+                .findViewById<android.widget.ImageView>(R.id.layers_button)
+            val expected = activity.getColor(if (night) R.color.yolo_d_primary else R.color.yolo_l_primary)
+            org.junit.Assert.assertEquals("night = $night", Integer.toHexString(expected),
+                Integer.toHexString(button.imageTintList!!.defaultColor))
+            controller.pause().stop().destroy()
+        }
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(-1)
+    }
+
     private fun layout(name: String, @LayoutRes id: Int, background: Int = 0, prepare: (View) -> Unit = {}) =
         inBothThemes(name) { activity, root ->
             root.setBackgroundColor(if (background == 0) activity.getColor(R.color.bg_window) else background)
