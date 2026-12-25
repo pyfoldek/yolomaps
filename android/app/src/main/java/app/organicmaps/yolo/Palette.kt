@@ -9,8 +9,8 @@ import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.sin
 
-/** Tonal family of a role: neutral, neutral variant, primary, bright wall, three paints away from the accent. */
-internal enum class Family { N, V, P, W, A, B, C }
+/** Tonal family of a role: neutral, neutral variant, primary, bright wall, three paints away from the accent, black. */
+internal enum class Family { N, V, P, W, A, B, C, K }
 
 /** One color of the interface. Tone is CIE L*, exactly as in Material 3. */
 class Role internal constructor(
@@ -26,6 +26,7 @@ class Role internal constructor(
             Family.V -> if (grey) 0.0 else 12.0
             Family.P -> if (grey) 0.0 else max(palette.chroma, 48.0)
             Family.W -> if (grey) 0.0 else if (isDark) 4.0 else 50.0
+            Family.K -> 0.0
             else -> 60.0
         }
         val turn = when (family) {
@@ -99,7 +100,9 @@ class Palette(seed: Int) {
             Role(R.color.yolo_l_second, R.color.yolo_d_second, Family.B, 82, 82, 82),
             Role(R.color.yolo_l_third, R.color.yolo_d_third, Family.C, 82, 82, 82),
             Role(R.color.yolo_l_floating, R.color.yolo_d_floating, Family.N, 99, 16, 11, 242),
-            Role(R.color.yolo_l_card_clear, R.color.yolo_d_card_clear, Family.N, 99, 16, 11, 0)
+            Role(R.color.yolo_l_card_clear, R.color.yolo_d_card_clear, Family.N, 99, 16, 11, 0),
+            Role(R.color.yolo_l_dock, R.color.yolo_d_dock, Family.K, 10, 10, 10),
+            Role(R.color.yolo_l_on_dock, R.color.yolo_d_on_dock, Family.K, 100, 100, 100)
         )
 
         private fun linear(c: Double) = if (c <= 0.04045) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)

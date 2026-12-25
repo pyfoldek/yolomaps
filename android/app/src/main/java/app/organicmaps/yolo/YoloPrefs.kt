@@ -10,6 +10,7 @@ object YoloPrefs {
     const val PALETTE = "palette"
     const val CUSTOM_HUE = "custom_hue"
     const val AMOLED = "amoled"
+    const val MATERIAL = "material"
     const val CORNERS = "corners"
     const val SCALE = "scale"
 

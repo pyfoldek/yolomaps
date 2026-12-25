@@ -20,8 +20,9 @@ class CardRows(context: Context, private val isRow: (position: Int) -> Boolean) 
     private val density = context.resources.displayMetrics.density
     private val side = context.resources.getDimensionPixelSize(R.dimen.yolo_card_margin)
     private val gap = (2 * density).toInt()
-    private val line = (2 * density).toInt()
-    private val inner = 0f
+    private val material = YoloLook.isMaterial(context)
+    private val line = if (material) 0 else (2 * density).toInt()
+    private val inner = if (material) 6 * density else 0f
     private val outer = dimension(context, R.attr.yoloRadiusLarge)
     private val color = ContextCompat.getColor(context, R.color.yolo_card)
     private val lineColor = ContextCompat.getColor(context, R.color.yolo_line)
@@ -35,7 +36,7 @@ class CardRows(context: Context, private val isRow: (position: Int) -> Boolean) 
             return
         val first = position == 0 || !isRow(position - 1)
         val last = position == state.itemCount - 1 || !isRow(position + 1)
-        outRect.set(side, if (first) 4 * gap else -line, side, if (last) 4 * gap else 0)
+        outRect.set(side, if (first) 4 * gap else if (material) gap else -line, side, if (last) 4 * gap else 0)
         val shape = (if (first) FIRST else 0) or (if (last) LAST else 0)
         // Every icon of a card gets the next paint.
         view.findViewById<View>(android.R.id.icon)?.let {
@@ -55,7 +56,7 @@ class CardRows(context: Context, private val isRow: (position: Int) -> Boolean) 
     private fun background(top: Float, bottom: Float): RippleDrawable {
         fun shape(fill: Int) = GradientDrawable().apply {
             setColor(fill)
-            setStroke(line, lineColor)
+            if (line > 0) setStroke(line, lineColor)
             cornerRadii = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom)
         }
         return RippleDrawable(ripple, shape(color), shape(Color.WHITE))

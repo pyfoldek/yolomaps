@@ -6,6 +6,8 @@
   <string name="yolo_colors">Цвета</string>
   <string name="yolo_palette">Палитра</string>
   <string name="yolo_hue">Оттенок</string>
+  <string name="yolo_material">Прежний дизайн Material</string>
+  <string name="yolo_material_summary">Мягкие цвета без контуров</string>
   <string name="yolo_amoled">Чёрный фон</string>
   <string name="yolo_amoled_summary">Для AMOLED-экранов, в тёмной теме</string>
   <string name="yolo_interface">Интерфейс</string>

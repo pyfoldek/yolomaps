@@ -57,13 +57,15 @@ ROLES = [
     ('third', 'C', 82, 82, 255),
     ('floating', 'N', 99, 16, 242),
     ('card_clear', 'N', 99, 16, 0),
+    ('dock', 'K', 10, 10, 255),
+    ('on_dock', 'K', 100, 100, 255),
 ]
 
 def colours(seed, dark):
     c, h = lch(seed)
     grey = c < 4
     fam = {'N': (0 if grey else 4, 0), 'V': (0 if grey else 12, 0), 'P': (0 if grey else max(c, 48), 0),
-           'W': (0 if grey else 4 if dark else 50, 0), 'A': (60, 180), 'B': (60, 100), 'C': (60, 260)}
+           'W': (0 if grey else 4 if dark else 50, 0), 'A': (60, 180), 'B': (60, 100), 'C': (60, 260), 'K': (0, 0)}
     return [(name, '#%02X%s' % (alpha, tone(fam[f][0], h + math.radians(fam[f][1]), d if dark else l)))
             for name, f, l, d, alpha in ROLES]
 

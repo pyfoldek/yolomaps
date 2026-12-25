@@ -39,6 +39,7 @@ class YoloLookFragment : YoloSettingsFragment(R.xml.prefs_yolo_look) {
     override fun onCreatePreferences(bundle: Bundle?, root: String?) {
         super.onCreatePreferences(bundle, root)
         findPreference<Preference>("colors")!!.isVisible = YoloLook.canChangePalette
+        findPreference<Preference>(YoloPrefs.MATERIAL)!!.isVisible = YoloLook.canChangePalette
         updateHue()
     }
 

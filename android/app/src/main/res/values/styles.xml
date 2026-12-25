@@ -28,8 +28,8 @@
   <style name="MwmWidget.MapButton.Bar">
     <item name="android:backgroundTint">@android:color/transparent</item>
     <item name="fabCustomSize">36dp</item>
-    <item name="android:tint">@android:color/white</item>
-    <item name="tint">@android:color/white</item>
+    <item name="android:tint">@color/yolo_on_dock</item>
+    <item name="tint">@color/yolo_on_dock</item>
     <item name="maxImageSize">28dp</item>
   </style>
 
@@ -530,5 +530,11 @@
 
   <style name="YoloPreference.SeekBar" parent="Preference.SeekBarPreference.Material">
     <item name="iconSpaceReserved">false</item>
+  </style>
+
+  <!-- What the Material look changes besides colors -->
+  <style name="ThemeOverlay.Yolo.Material" parent="">
+    <item name="yoloTitleFont">@string/robotoMedium</item>
+    <item name="yoloTitleSize">@dimen/text_size_toolbar</item>
   </style>
 </resources>

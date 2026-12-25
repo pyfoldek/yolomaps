@@ -55,6 +55,24 @@ class PaletteTest {
     }
 
     @Test
+    fun materialLookHasEveryColorAndIsReadable() {
+        for (seed in Palette.SEEDS) {
+            val palette = Palette(seed)
+            val colors = CalmPalette.colors(palette, amoled = false)
+            assertEquals(palette.colors(amoled = false).keys, colors.keys)
+            for ((text, background) in listOf(
+                R.color.yolo_l_on_surface to R.color.yolo_l_surface, R.color.yolo_d_on_surface to R.color.yolo_d_surface,
+                R.color.yolo_l_on_surface_variant to R.color.yolo_l_card, R.color.yolo_d_on_surface_variant to R.color.yolo_d_card,
+                R.color.yolo_l_on_primary to R.color.yolo_l_primary, R.color.yolo_d_on_primary to R.color.yolo_d_primary
+            )) {
+                val contrast = ColorUtils.calculateContrast(colors.getValue(text), colors.getValue(background))
+                assertTrue("${Integer.toHexString(seed)} $contrast", contrast >= 4.5)
+            }
+            assertEquals(0, colors[R.color.yolo_l_line])
+        }
+    }
+
+    @Test
     fun amoledBackgroundIsBlack() {
         for (seed in Palette.SEEDS)
             assertEquals(0xFF000000.toInt(), Palette(seed).colors(amoled = true)[R.color.yolo_d_surface])

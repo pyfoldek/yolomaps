@@ -22,4 +22,6 @@
   <color name="yolo_third">@color/yolo_l_third</color>
   <color name="yolo_floating">@color/yolo_l_floating</color>
   <color name="yolo_card_clear">@color/yolo_l_card_clear</color>
+  <color name="yolo_dock">@color/yolo_l_dock</color>
+  <color name="yolo_on_dock">@color/yolo_l_on_dock</color>
 </resources>

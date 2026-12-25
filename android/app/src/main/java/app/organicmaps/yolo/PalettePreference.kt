@@ -41,7 +41,7 @@ class PalettePreference(context: Context, attrs: AttributeSet?) : Preference(con
         val dark = ThemeUtils.isDarkTheme(context)
         val colors = when (id) {
             YoloPrefs.PALETTE_WALLPAPER -> YoloLook.wallpaperPreview(context)
-            else -> Palette(YoloLook.seed(YoloPrefs.of(context), id)).colors(false)
+            else -> YoloLook.preview(context, id)
         }
         val fill = colors.getValue(if (dark) R.color.yolo_d_primary else R.color.yolo_l_primary)
         val view = ImageView(context)

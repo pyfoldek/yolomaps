@@ -5,6 +5,12 @@
   <PreferenceCategory
     android:key="colors"
     android:title="@string/yolo_colors">
+    <SwitchPreferenceCompat
+      android:key="material"
+      android:icon="@drawable/ic_palette"
+      android:title="@string/yolo_material"
+      android:summary="@string/yolo_material_summary"
+      android:defaultValue="false" />
     <app.organicmaps.yolo.PalettePreference
       android:key="palette"
       android:title="@string/yolo_palette" />

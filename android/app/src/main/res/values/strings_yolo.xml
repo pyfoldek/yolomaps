@@ -6,6 +6,8 @@
   <string name="yolo_colors">Colors</string>
   <string name="yolo_palette">Palette</string>
   <string name="yolo_hue">Hue</string>
+  <string name="yolo_material">Previous Material design</string>
+  <string name="yolo_material_summary">Soft colors without outlines</string>
   <string name="yolo_amoled">Black background</string>
   <string name="yolo_amoled_summary">For AMOLED screens, in the dark theme</string>
   <string name="yolo_interface">Interface</string>

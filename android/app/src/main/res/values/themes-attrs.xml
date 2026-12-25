@@ -62,6 +62,8 @@
     <attr name="yoloRadiusLarge" format="dimension" />
     <attr name="yoloRadiusPill" format="dimension" />
     <attr name="yoloRadiusSheet" format="dimension" />
+    <attr name="yoloTitleFont" format="reference|string" />
+    <attr name="yoloTitleSize" format="dimension" />
   </declare-styleable>
   <declare-styleable name="ThemeAttrs.Downloader">
     <attr name="status_done" format="reference" />

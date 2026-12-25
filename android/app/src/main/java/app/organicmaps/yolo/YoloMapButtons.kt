@@ -38,7 +38,7 @@ object YoloMapButtons {
             if (size != 56)
                 button.customSize = (size * density).roundToInt()
             button.alpha = opacity
-            button.foreground = GradientDrawable().apply {
+            button.foreground = if (YoloLook.isMaterial(frame.context)) null else GradientDrawable().apply {
                 cornerRadius = CardRows.dimension(frame.context, R.attr.yoloRadiusMedium)
                 setStroke((2 * density).roundToInt(), ContextCompat.getColor(frame.context, R.color.yolo_line))
             }

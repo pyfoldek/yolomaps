@@ -27,6 +27,10 @@ object YoloLook {
     val canChangePalette get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
     val hasWallpaperPalette get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
+    /** The look before the outlines; it needs another palette, so older phones only have the new one. */
+    @JvmStatic
+    fun isMaterial(context: Context) = canChangePalette && YoloPrefs.of(context).getBoolean(YoloPrefs.MATERIAL, false)
+
     private var loaderKey: String? = null
     private var loader: ResourcesLoader? = null
     private var appLoader: ResourcesLoader? = null
@@ -49,6 +53,8 @@ object YoloLook {
             "soft" -> activity.theme.applyStyle(R.style.ThemeOverlay_Yolo_Corners_Soft, true)
             "round" -> activity.theme.applyStyle(R.style.ThemeOverlay_Yolo_Corners_Round, true)
         }
+        if (isMaterial(activity))
+            activity.theme.applyStyle(R.style.ThemeOverlay_Yolo_Material, true)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
             loader(activity.applicationContext)?.let { activity.resources.addLoaders(it) }
     }
@@ -84,7 +90,7 @@ object YoloLook {
     private fun paletteKey(prefs: SharedPreferences): String {
         val palette = prefs.getInt(YoloPrefs.PALETTE, 0)
         val seed = if (palette == YoloPrefs.PALETTE_CUSTOM) prefs.getInt(YoloPrefs.CUSTOM_HUE, 0) else 0
-        return "$palette:$seed:${prefs.getBoolean(YoloPrefs.AMOLED, false)}"
+        return "$palette:$seed:${prefs.getBoolean(YoloPrefs.AMOLED, false)}:${prefs.getBoolean(YoloPrefs.MATERIAL, false)}"
     }
 
     @RequiresApi(Build.VERSION_CODES.R)
@@ -111,14 +117,22 @@ object YoloLook {
         val id = prefs.getInt(YoloPrefs.PALETTE, 0)
         if (id == YoloPrefs.PALETTE_WALLPAPER && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
             return wallpaperColors(app, amoled)
-        if (id == 0 && !amoled)
+        val material = isMaterial(app)
+        if (id == 0 && !amoled && !material)
             return null
-        return Palette(seed(prefs, id)).colors(amoled)
+        val palette = Palette(seed(prefs, id))
+        return if (material) CalmPalette.colors(palette, amoled) else palette.colors(amoled)
     }
 
     fun seed(prefs: SharedPreferences, id: Int): Int =
         if (id == YoloPrefs.PALETTE_CUSTOM) Color.HSVToColor(floatArrayOf(prefs.getInt(YoloPrefs.CUSTOM_HUE, DEFAULT_HUE).toFloat(), 0.7f, 0.85f))
         else Palette.SEEDS.getOrElse(id) { Palette.SEEDS[0] }
+
+    /** Colors of a built-in palette in the chosen look, for its swatch. */
+    fun preview(context: Context, id: Int): Map<Int, Int> {
+        val palette = Palette(seed(YoloPrefs.of(context), id))
+        return if (isMaterial(context)) CalmPalette.colors(palette, amoled = false) else palette.colors(amoled = false)
+    }
 
     /** Colors of the wallpaper palette for its own swatch. */
     @RequiresApi(Build.VERSION_CODES.S)
@@ -126,5 +140,6 @@ object YoloLook {
 
     @RequiresApi(Build.VERSION_CODES.S)
     private fun wallpaperColors(app: Context, amoled: Boolean) =
-        Palette(app.getColor(android.R.color.system_accent1_500)).colors(amoled)
+        if (isMaterial(app)) CalmPalette.wallpaper(app, amoled)
+        else Palette(app.getColor(android.R.color.system_accent1_500)).colors(amoled)
 }

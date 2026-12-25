@@ -23,6 +23,8 @@
   <color name="yolo_l_third">#FF02E1F2</color>
   <color name="yolo_l_floating">#F2FDFBFF</color>
   <color name="yolo_l_card_clear">#00FDFBFF</color>
+  <color name="yolo_l_dock">#FF1B1B1B</color>
+  <color name="yolo_l_on_dock">#FFFFFFFF</color>
   <color name="yolo_d_surface">#FF1B191E</color>
   <color name="yolo_d_card">#FF29272C</color>
   <color name="yolo_d_card_high">#FF363439</color>
@@ -44,4 +46,6 @@
   <color name="yolo_d_third">#FF02E1F2</color>
   <color name="yolo_d_floating">#F229272C</color>
   <color name="yolo_d_card_clear">#0029272C</color>
+  <color name="yolo_d_dock">#FF1B1B1B</color>
+  <color name="yolo_d_on_dock">#FFFFFFFF</color>
 </resources>

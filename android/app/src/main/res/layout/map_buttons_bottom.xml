@@ -44,7 +44,7 @@
         android:importantForAccessibility="no"
         android:maxLines="1"
         android:text="@string/search"
-        android:textColor="@android:color/white"
+        android:textColor="@color/yolo_on_dock"
         android:textSize="@dimen/text_size_body_4" />
     </LinearLayout>
     <LinearLayout
@@ -71,7 +71,7 @@
         android:importantForAccessibility="no"
         android:maxLines="1"
         android:text="@string/bookmarks"
-        android:textColor="@android:color/white"
+        android:textColor="@color/yolo_on_dock"
         android:textSize="@dimen/text_size_body_4" />
     </LinearLayout>
     <LinearLayout
@@ -98,7 +98,7 @@
         android:importantForAccessibility="no"
         android:maxLines="1"
         android:text="@string/yolo_parking"
-        android:textColor="@android:color/white"
+        android:textColor="@color/yolo_on_dock"
         android:textSize="@dimen/text_size_body_4" />
     </LinearLayout>
     <LinearLayout
@@ -125,7 +125,7 @@
         android:importantForAccessibility="no"
         android:maxLines="1"
         android:text="@string/menu"
-        android:textColor="@android:color/white"
+        android:textColor="@color/yolo_on_dock"
         android:textSize="@dimen/text_size_body_4" />
     </LinearLayout>
   </LinearLayout>

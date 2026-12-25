@@ -42,6 +42,8 @@
 
     <!-- Rounding, replaced by the ThemeOverlay.Yolo.Corners overlays -->
     <item name="yoloRadiusSmall">@dimen/corner_radius_small</item>
+    <item name="yoloTitleFont">@font/wide</item>
+    <item name="yoloTitleSize">20sp</item>
     <item name="yoloRadiusMedium">@dimen/corner_radius_medium</item>
     <item name="yoloRadiusLarge">@dimen/corner_radius_large</item>
     <item name="yoloRadiusPill">@dimen/corner_radius_pill</item>
