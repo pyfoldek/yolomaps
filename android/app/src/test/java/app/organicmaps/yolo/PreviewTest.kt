@@ -59,7 +59,7 @@ class PreviewTest {
     }
 
     private fun inBothThemes(name: String, fill: (Host, ViewGroup) -> Unit) {
-        for (theme in listOf("night", "notnight")) {
+        for (theme in listOf("notnight", "night")) {
             RuntimeEnvironment.setQualifiers("+$theme")
             val controller = Robolectric.buildActivity(Host::class.java).setup()
             val root = controller.get().findViewById<ViewGroup>(android.R.id.custom)
