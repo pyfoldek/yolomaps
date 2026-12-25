@@ -111,7 +111,7 @@ android {
     // YoloMaps: no Google libraries, world map inside the APK.
     yolo {
       dimension 'default'
-      versionName = '1.0.0'
+      versionName = '1.1.0'
       buildConfigField 'String', 'SUPPORT_MAIL', '""'
       proguardFile 'proguard-rules-readable.pro'
     }

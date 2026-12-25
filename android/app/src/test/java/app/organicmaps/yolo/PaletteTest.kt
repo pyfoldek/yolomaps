@@ -48,6 +48,9 @@ class PaletteTest {
                 check(R.color.yolo_d_on_primary, R.color.yolo_d_primary)
                 check(R.color.yolo_l_on_primary_container, R.color.yolo_l_primary_container)
                 check(R.color.yolo_d_on_primary_container, R.color.yolo_d_primary_container)
+                check(R.color.yolo_l_on_surface, R.color.yolo_l_surface)
+                check(R.color.yolo_l_on_surface_variant, R.color.yolo_l_surface)
+                check(R.color.yolo_l_primary, R.color.yolo_l_surface)
             }
     }
 

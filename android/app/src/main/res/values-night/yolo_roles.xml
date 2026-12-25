@@ -11,12 +11,15 @@
   <color name="yolo_disabled">@color/yolo_d_disabled</color>
   <color name="yolo_outline">@color/yolo_d_outline</color>
   <color name="yolo_divider">@color/yolo_d_divider</color>
+  <color name="yolo_line">@color/yolo_d_line</color>
   <color name="yolo_primary">@color/yolo_d_primary</color>
   <color name="yolo_primary_pressed">@color/yolo_d_primary_pressed</color>
   <color name="yolo_primary_soft">@color/yolo_d_primary_soft</color>
   <color name="yolo_on_primary">@color/yolo_d_on_primary</color>
   <color name="yolo_primary_container">@color/yolo_d_primary_container</color>
   <color name="yolo_on_primary_container">@color/yolo_d_on_primary_container</color>
+  <color name="yolo_second">@color/yolo_d_second</color>
+  <color name="yolo_third">@color/yolo_d_third</color>
   <color name="yolo_floating">@color/yolo_d_floating</color>
   <color name="yolo_card_clear">@color/yolo_d_card_clear</color>
 </resources>

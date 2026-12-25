@@ -28,6 +28,8 @@
   <style name="MwmWidget.MapButton.Bar">
     <item name="android:backgroundTint">@android:color/transparent</item>
     <item name="fabCustomSize">36dp</item>
+    <item name="android:tint">@android:color/white</item>
+    <item name="tint">@android:color/white</item>
     <item name="maxImageSize">28dp</item>
   </style>
 

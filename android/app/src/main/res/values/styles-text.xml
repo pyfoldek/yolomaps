@@ -124,9 +124,10 @@
   </style>
 
   <style name="MwmTextAppearance.Toolbar.Title" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Title">
-    <item name="android:textSize">@dimen/text_size_toolbar</item>
+    <item name="android:textSize">20sp</item>
     <item name="android:textColor">@color/yolo_on_surface</item>
-    <item name="android:fontFamily">@string/robotoMedium</item>
+    <item name="android:fontFamily">@font/wide</item>
+    <item name="fontFamily">@font/wide</item>
     <item name="android:textColorHint">@color/yolo_hint</item>
   </style>
 

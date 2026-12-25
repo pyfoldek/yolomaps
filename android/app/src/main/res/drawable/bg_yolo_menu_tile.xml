@@ -4,6 +4,7 @@
     <shape>
       <corners android:radius="?attr/yoloRadiusLarge" />
       <solid android:color="@color/yolo_card_high" />
+      <stroke android:width="2dp" android:color="@color/yolo_line" />
     </shape>
   </item>
 </ripple>

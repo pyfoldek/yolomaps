@@ -125,19 +125,6 @@ object YoloLook {
     fun wallpaperPreview(context: Context) = wallpaperColors(context.applicationContext, amoled = false)
 
     @RequiresApi(Build.VERSION_CODES.S)
-    private fun wallpaperColors(app: Context, amoled: Boolean): Map<Int, Int> {
-        val black = if (amoled) Palette(app.getColor(android.R.color.system_accent1_500)).colors(true) else emptyMap()
-        val backgrounds = Palette.ROLES.filter { role ->
-            role.dark in setOf(R.color.yolo_d_surface, R.color.yolo_d_card, R.color.yolo_d_card_high,
-                R.color.yolo_d_card_highest, R.color.yolo_d_floating, R.color.yolo_d_card_clear, R.color.yolo_d_divider)
-        }.map { it.dark }
-        return buildMap {
-            for (role in Palette.ROLES) {
-                put(role.light, role.withAlpha(app.getColor(role.system.first)))
-                put(role.dark, role.withAlpha(app.getColor(role.system.second)))
-            }
-            for (id in backgrounds)
-                black[id]?.let { put(id, it) }
-        }
-    }
+    private fun wallpaperColors(app: Context, amoled: Boolean) =
+        Palette(app.getColor(android.R.color.system_accent1_500)).colors(amoled)
 }

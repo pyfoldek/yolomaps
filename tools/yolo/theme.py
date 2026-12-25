@@ -34,24 +34,38 @@ def tone(chroma, hue, t):
             return ''.join('%02X' % int(255 * gam(min(1, max(0, c))) + 0.5) for c in rgb)
         chroma -= 0.5
 
-# role: (tonal family, light tone, dark tone, light alpha, dark alpha)
+# role, tonal family, light tone, dark tone, alpha
 ROLES = [
-    ('surface', 'n', 95, 7, 255, 255), ('card', 'n', 99, 13, 255, 255), ('card_high', 'n', 91, 18, 255, 255),
-    ('card_highest', 'n', 87, 23, 255, 255), ('on_surface', 'n', 10, 91, 255, 255),
-    ('on_surface_variant', 'v', 34, 78, 255, 255), ('hint', 'v', 34, 78, 153, 153),
-    ('disabled', 'v', 34, 78, 46, 46), ('outline', 'v', 52, 58, 255, 255), ('divider', 'v', 85, 24, 255, 255),
-    ('primary', 'p', 42, 80, 255, 255), ('primary_pressed', 'p', 34, 70, 255, 255),
-    ('primary_soft', 'p', 42, 80, 36, 36), ('on_primary', 'c', 100, 20, 255, 255),
-    ('primary_container', 'c', 88, 31, 255, 255), ('on_primary_container', 'c', 14, 92, 255, 255),
-    ('floating', 'n', 99, 13, 242, 242), ('card_clear', 'n', 99, 13, 0, 0),
+    ('surface', 'W', 80, 9, 255),
+    ('card', 'N', 99, 16, 255),
+    ('card_high', 'N', 95, 22, 255),
+    ('card_highest', 'N', 90, 27, 255),
+    ('on_surface', 'N', 7, 96, 255),
+    ('on_surface_variant', 'V', 28, 82, 255),
+    ('hint', 'V', 28, 82, 153),
+    ('disabled', 'V', 28, 82, 46),
+    ('outline', 'V', 40, 64, 255),
+    ('divider', 'V', 70, 34, 255),
+    ('line', 'N', 7, 94, 255),
+    ('primary', 'P', 33, 80, 255),
+    ('primary_pressed', 'P', 25, 70, 255),
+    ('primary_soft', 'P', 33, 80, 36),
+    ('on_primary', 'N', 100, 7, 255),
+    ('primary_container', 'A', 82, 82, 255),
+    ('on_primary_container', 'N', 7, 7, 255),
+    ('second', 'B', 82, 82, 255),
+    ('third', 'C', 82, 82, 255),
+    ('floating', 'N', 99, 16, 242),
+    ('card_clear', 'N', 99, 16, 0),
 ]
 
 def colours(seed, dark):
     c, h = lch(seed)
     grey = c < 4
-    fam = {'p': 0 if grey else max(c, 48), 'n': 0 if grey else 6, 'v': 0 if grey else 10,
-           'c': 0 if grey else (42 if dark else 30)}
-    return [(r[0], '#%02X%s' % (r[5 if dark else 4], tone(fam[r[1]], h, r[3 if dark else 2]))) for r in ROLES]
+    fam = {'N': (0 if grey else 4, 0), 'V': (0 if grey else 12, 0), 'P': (0 if grey else max(c, 48), 0),
+           'W': (0 if grey else 4 if dark else 50, 0), 'A': (60, 180), 'B': (60, 100), 'C': (60, 260)}
+    return [(name, '#%02X%s' % (alpha, tone(fam[f][0], h + math.radians(fam[f][1]), d if dark else l)))
+            for name, f, l, d, alpha in ROLES]
 
 if __name__ == '__main__':
     with open(os.path.join(RES, 'values', 'yolo_palette.xml'), 'w') as out:

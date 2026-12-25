@@ -9,33 +9,38 @@ import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.sin
 
-/** Tonal family of a role: neutral, neutral variant, primary, container. */
-internal enum class Family { N, V, P, C }
+/** Tonal family of a role: neutral, neutral variant, primary, bright wall, three paints away from the accent. */
+internal enum class Family { N, V, P, W, A, B, C }
 
-/**
- * One color of the interface. Tone is CIE L*, exactly as in Material 3.
- * [system] are the wallpaper colors of Android 12+, light and dark.
- */
+/** One color of the interface. Tone is CIE L*, exactly as in Material 3. */
 class Role internal constructor(
     val light: Int, val dark: Int,
     private val family: Family, private val lightTone: Int, private val darkTone: Int, private val amoledTone: Int,
-    val alpha: Int, val system: Pair<Int, Int>
+    val alpha: Int = 255
 ) {
     internal fun color(palette: Palette, isDark: Boolean, amoled: Boolean): Int {
         val tone = if (!isDark) lightTone else if (amoled) amoledTone else darkTone
-        val chroma = if (palette.isGrey) 0.0 else when (family) {
-            Family.N -> 6.0
-            Family.V -> 10.0
-            Family.P -> max(palette.chroma, 48.0)
-            Family.C -> if (isDark) 42.0 else 30.0
+        val grey = palette.isGrey
+        val chroma = when (family) {
+            Family.N -> if (grey) 0.0 else 4.0
+            Family.V -> if (grey) 0.0 else 12.0
+            Family.P -> if (grey) 0.0 else max(palette.chroma, 48.0)
+            Family.W -> if (grey) 0.0 else if (isDark) 4.0 else 50.0
+            else -> 60.0
         }
-        return withAlpha(Palette.tone(chroma, palette.hue, tone.toDouble()))
+        val turn = when (family) {
+            Family.A -> 180
+            Family.B -> 100
+            Family.C -> 260
+            else -> 0
+        }
+        return withAlpha(Palette.tone(chroma, palette.hue + Math.toRadians(turn.toDouble()), tone.toDouble()))
     }
 
-    internal fun withAlpha(color: Int) = (color and 0xFFFFFF) or (alpha shl 24)
+    private fun withAlpha(color: Int) = (color and 0xFFFFFF) or (alpha shl 24)
 }
 
-/** Material 3 style palette grown from one seed color. Must stay in step with tools/yolo/theme.py. */
+/** Bright wall, white cards, black lines and flat paints, all grown from one seed color. Must stay in step with tools/yolo/theme.py. */
 class Palette(seed: Int) {
     internal val chroma: Double
     internal val hue: Double
@@ -73,45 +78,28 @@ class Palette(seed: Int) {
             0xFF777777.toInt()
         )
 
-        private val N1_10 = android.R.color.system_neutral1_10
-        private val N1_100 = android.R.color.system_neutral1_100
-        private val N1_800 = android.R.color.system_neutral1_800
-        private val N1_900 = android.R.color.system_neutral1_900
-        private val N2_100 = android.R.color.system_neutral2_100
-        private val N2_200 = android.R.color.system_neutral2_200
-        private val N2_600 = android.R.color.system_neutral2_600
-        private val N2_700 = android.R.color.system_neutral2_700
-        private val VARIANT = N2_700 to N2_200
-
         val ROLES = listOf(
-            Role(R.color.yolo_l_surface, R.color.yolo_d_surface, Family.N, 95, 7, 0, 255,
-                android.R.color.system_neutral1_50 to N1_900),
-            Role(R.color.yolo_l_card, R.color.yolo_d_card, Family.N, 99, 13, 8, 255, N1_10 to N1_800),
-            Role(R.color.yolo_l_card_high, R.color.yolo_d_card_high, Family.N, 91, 18, 13, 255, N2_100 to N2_700),
-            Role(R.color.yolo_l_card_highest, R.color.yolo_d_card_highest, Family.N, 87, 23, 18, 255,
-                N2_200 to N2_600),
-            Role(R.color.yolo_l_on_surface, R.color.yolo_d_on_surface, Family.N, 10, 91, 91, 255, N1_900 to N1_100),
-            Role(R.color.yolo_l_on_surface_variant, R.color.yolo_d_on_surface_variant, Family.V, 34, 78, 78, 255,
-                VARIANT),
-            Role(R.color.yolo_l_hint, R.color.yolo_d_hint, Family.V, 34, 78, 78, 153, VARIANT),
-            Role(R.color.yolo_l_disabled, R.color.yolo_d_disabled, Family.V, 34, 78, 78, 46, VARIANT),
-            Role(R.color.yolo_l_outline, R.color.yolo_d_outline, Family.V, 52, 58, 58, 255,
-                android.R.color.system_neutral2_500 to android.R.color.system_neutral2_400),
-            Role(R.color.yolo_l_divider, R.color.yolo_d_divider, Family.V, 85, 24, 20, 255, N2_200 to N2_700),
-            Role(R.color.yolo_l_primary, R.color.yolo_d_primary, Family.P, 42, 80, 80, 255,
-                android.R.color.system_accent1_600 to android.R.color.system_accent1_200),
-            Role(R.color.yolo_l_primary_pressed, R.color.yolo_d_primary_pressed, Family.P, 34, 70, 70, 255,
-                android.R.color.system_accent1_700 to android.R.color.system_accent1_300),
-            Role(R.color.yolo_l_primary_soft, R.color.yolo_d_primary_soft, Family.P, 42, 80, 80, 36,
-                android.R.color.system_accent1_600 to android.R.color.system_accent1_200),
-            Role(R.color.yolo_l_on_primary, R.color.yolo_d_on_primary, Family.C, 100, 20, 20, 255,
-                android.R.color.system_accent1_0 to android.R.color.system_accent1_800),
-            Role(R.color.yolo_l_primary_container, R.color.yolo_d_primary_container, Family.C, 88, 31, 31, 255,
-                android.R.color.system_accent1_100 to android.R.color.system_accent1_700),
-            Role(R.color.yolo_l_on_primary_container, R.color.yolo_d_on_primary_container, Family.C, 14, 92, 92, 255,
-                android.R.color.system_accent1_900 to android.R.color.system_accent1_100),
-            Role(R.color.yolo_l_floating, R.color.yolo_d_floating, Family.N, 99, 13, 8, 242, N1_10 to N1_800),
-            Role(R.color.yolo_l_card_clear, R.color.yolo_d_card_clear, Family.N, 99, 13, 8, 0, N1_10 to N1_800)
+            Role(R.color.yolo_l_surface, R.color.yolo_d_surface, Family.W, 80, 9, 0),
+            Role(R.color.yolo_l_card, R.color.yolo_d_card, Family.N, 99, 16, 11),
+            Role(R.color.yolo_l_card_high, R.color.yolo_d_card_high, Family.N, 95, 22, 16),
+            Role(R.color.yolo_l_card_highest, R.color.yolo_d_card_highest, Family.N, 90, 27, 21),
+            Role(R.color.yolo_l_on_surface, R.color.yolo_d_on_surface, Family.N, 7, 96, 96),
+            Role(R.color.yolo_l_on_surface_variant, R.color.yolo_d_on_surface_variant, Family.V, 28, 82, 82),
+            Role(R.color.yolo_l_hint, R.color.yolo_d_hint, Family.V, 28, 82, 82, 153),
+            Role(R.color.yolo_l_disabled, R.color.yolo_d_disabled, Family.V, 28, 82, 82, 46),
+            Role(R.color.yolo_l_outline, R.color.yolo_d_outline, Family.V, 40, 64, 64),
+            Role(R.color.yolo_l_divider, R.color.yolo_d_divider, Family.V, 70, 34, 30),
+            Role(R.color.yolo_l_line, R.color.yolo_d_line, Family.N, 7, 94, 94),
+            Role(R.color.yolo_l_primary, R.color.yolo_d_primary, Family.P, 33, 80, 80),
+            Role(R.color.yolo_l_primary_pressed, R.color.yolo_d_primary_pressed, Family.P, 25, 70, 70),
+            Role(R.color.yolo_l_primary_soft, R.color.yolo_d_primary_soft, Family.P, 33, 80, 80, 36),
+            Role(R.color.yolo_l_on_primary, R.color.yolo_d_on_primary, Family.N, 100, 7, 7),
+            Role(R.color.yolo_l_primary_container, R.color.yolo_d_primary_container, Family.A, 82, 82, 82),
+            Role(R.color.yolo_l_on_primary_container, R.color.yolo_d_on_primary_container, Family.N, 7, 7, 7),
+            Role(R.color.yolo_l_second, R.color.yolo_d_second, Family.B, 82, 82, 82),
+            Role(R.color.yolo_l_third, R.color.yolo_d_third, Family.C, 82, 82, 82),
+            Role(R.color.yolo_l_floating, R.color.yolo_d_floating, Family.N, 99, 16, 11, 242),
+            Role(R.color.yolo_l_card_clear, R.color.yolo_d_card_clear, Family.N, 99, 16, 11, 0)
         )
 
         private fun linear(c: Double) = if (c <= 0.04045) c / 12.92 else ((c + 0.055) / 1.055).pow(2.4)

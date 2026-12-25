@@ -1,5 +1,7 @@
 package app.organicmaps.yolo
 
+import androidx.core.content.ContextCompat
+import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -36,6 +38,10 @@ object YoloMapButtons {
             if (size != 56)
                 button.customSize = (size * density).roundToInt()
             button.alpha = opacity
+            button.foreground = GradientDrawable().apply {
+                cornerRadius = CardRows.dimension(frame.context, R.attr.yoloRadiusMedium)
+                setStroke((2 * density).roundToInt(), ContextCompat.getColor(frame.context, R.color.yolo_line))
+            }
         }
         bar?.let {
             it.alpha = opacity
